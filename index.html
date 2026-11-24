@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edf1ee">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){var t=null;try{t=localStorage.getItem('forma-theme')}catch(e){}
+      if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      document.documentElement.dataset.theme=t;
+      document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#0e1411':'#edf1ee'})();
+  </script>
   <meta name="description" content="Prototype tumbler 3D dengan pengunci kotak geser ke atas dan tutup engsel yang dibuka manual dalam dua langkah.">
   <title>Forma Lab — Mudah dibersihkan, mudah digunakan</title>
   <style>
@@ -46,6 +53,94 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
 @media(max-height:560px) and (min-width:701px){.intro{padding:0}h1{margin-bottom:8px}.mechanism-heading{margin-bottom:5px}.immersive-launch{margin-top:8px}.finish-picker{display:flex;align-items:center;gap:12px;margin-top:8px}.finish-label{margin:0}.swatch{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@keyframes spin{to{transform:rotate(360deg)}}
 
+.header-actions{display:flex;align-items:center;gap:16px}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;position:relative;padding:7px 10px;background:#f9fbf5e8;border:1px solid #d6ded4;border-radius:30px;font-size:11px;color:var(--ink);cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px)}
+.theme-toggle svg{width:13px;height:13px}
+.theme-toggle input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.theme-toggle:has(input:focus-visible){outline:3px solid #648a49;outline-offset:4px}
+.theme-toggle input:checked+.switch-track{background:#6a8657}
+.theme-toggle input:checked+.switch-track::after{transform:translateX(11px)}
+.help-button{white-space:nowrap}
+@media(max-width:480px){.header-actions{gap:8px}.theme-label,.help-text{display:none}.theme-toggle{padding:7px 9px}.help-button{padding:8px 0 8px 4px}.help-button svg{width:20px;height:20px}}
+html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .3s ease,border-color .3s ease,color .3s ease!important}
+@media(prefers-reduced-motion:reduce){html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:none!important}}
+/* ===== Zona kotor ===== */
+.zone-pin{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:11px;font-weight:700;padding:0;box-shadow:0 2px 8px #3b1d1633;color:#fff;transition:opacity .2s}
+.zone-pin.hit{background:#e2553f}.zone-pin.guess{background:#eab13a;color:#4a3300}
+.zone-pin[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:3px}
+.zone-pin::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid;opacity:0;animation:ping 1.8s ease-out infinite;pointer-events:none}
+.zone-pin.hit::after{border-color:#e2553f}.zone-pin.guess::after{border-color:#eab13a}
+@keyframes ping{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.zone-num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.zone-num.hit{background:#e2553f}.zone-num.guess{background:#eab13a;color:#4a3300}
+.zone-row.hit .part-dot{background:#e2553f;border-color:#e2553f}.zone-row.guess .part-dot{background:#eab13a;border-color:#eab13a}
+.zone-lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible;stroke-width:1.4}
+.zone-lines line{stroke-linecap:round;opacity:.85}
+.zone-legend{position:absolute;left:12px;top:14px;z-index:2;display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted);pointer-events:none}
+.zone-legend span{display:flex;align-items:center;gap:7px}.lg{width:10px;height:10px;border-radius:50%;display:inline-block}.lg-hit{background:#e2553f}.lg-guess{background:#eab13a}
+.detail-solves{margin:11px 0 0;padding:8px 10px;background:#fbf1ea;border:1px solid #efd9cb;border-radius:11px;font-size:12px;line-height:1.5;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.detail-solves b{font-size:9px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:#b4472f}
+@media(max-width:700px){.zone-legend{left:0;top:8px}.mode-button svg{display:none}.mode-button{padding:9px 8px}.range-group{min-width:44px}.modes{flex-shrink:0}}
+@media(min-width:701px) and (max-height:820px){.dirt .part-subtitle{display:none}.dirt .part-row{padding-top:7px;padding-bottom:7px}}
+@media(min-width:701px) and (max-height:700px){.dirt .detail-material{display:none}.dirt .part-row{padding-top:4px;padding-bottom:4px}.dirt .detail-description{font-size:11.5px;line-height:1.45}.dirt .detail-solves{font-size:11px;padding:6px 9px}}
+/* ===== Mode gelap ===== */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1411;--ink:#e6eee8;--muted:#8b9e93;--line:#24312a;--accent:#cbe58c;--white:#151e19}
+[data-theme="dark"] button:focus-visible,[data-theme="dark"] a:focus-visible,[data-theme="dark"] input:focus-visible,[data-theme="dark"] .label-toggle:has(input:focus-visible),[data-theme="dark"] .theme-toggle:has(input:focus-visible){outline-color:#8fbf7a}
+[data-theme="dark"] h1 em{color:#9fc7a9}
+[data-theme="dark"] .mechanism-panel{background:#131c18d4;border-color:#26352d}
+[data-theme="dark"] #mechanism-status{background:#1f2c25;color:#9db3a4}
+[data-theme="dark"] .unlocked #mechanism-status{background:#cbe58c;color:#25401f}
+[data-theme="dark"] .lid-open #mechanism-status{background:#26382d;color:#bcd8c3}
+[data-theme="dark"] .mechanism-action{background:#18231e;border-color:#2c3b33}
+[data-theme="dark"] .mechanism-action:hover:enabled{background:#223029}
+[data-theme="dark"] .mechanism-action[aria-pressed="true"]{background:#2b3a2a}
+[data-theme="dark"] .immersive-launch{background:var(--accent);color:#15231a}
+[data-theme="dark"] .immersive-launch:hover{background:#dcf2a2}
+[data-theme="dark"] .swatch{box-shadow:inset 0 0 0 1px #ffffff2e}
+[data-theme="dark"] .viewer::before{background:radial-gradient(ellipse,#1c2923 0%,#141d18 44%,transparent 70%)}
+[data-theme="dark"] .viewer-heading .live::before{background:#8fbf7a}
+[data-theme="dark"] .label-toggle,[data-theme="dark"] .theme-toggle,[data-theme="dark"] .icon-button,[data-theme="dark"] .parts-toggle{background:#18231ee6;border-color:#2c3b33}
+[data-theme="dark"] .icon-button:hover{background:#223029}
+[data-theme="dark"] .icon-button[aria-pressed="true"]{background:var(--accent);border-color:#a8c473;color:#15231a}
+[data-theme="dark"] .switch-track{background:#33443b}
+[data-theme="dark"] .label-toggle input:checked+.switch-track,[data-theme="dark"] .theme-toggle input:checked+.switch-track{background:#86ad68}
+[data-theme="dark"] .viewer-grid,[data-theme="dark"] .viewer-grid::before{border-color:#7f9a8b33}
+[data-theme="dark"] .part-label{background:#161f1bea;border-color:#2f3f36;box-shadow:0 2px 10px #00000055}
+[data-theme="dark"] .part-label::before{background:#8fbf7a}
+[data-theme="dark"] .part-label[aria-pressed="true"]{background:var(--accent);border-color:#a8c473;color:#15231a}
+[data-theme="dark"] .part-row:hover{background:#18241e}
+[data-theme="dark"] .part-row[aria-pressed="true"]{background:#1c2822}
+[data-theme="dark"] .part-row[aria-pressed="true"]::before{background:#9cca7d}
+[data-theme="dark"] .part-symbol{color:#7d9285}
+[data-theme="dark"] .part-row[aria-pressed="true"] .part-symbol{color:#aed48f}
+[data-theme="dark"] .part-dot{border-color:#4d6056}
+[data-theme="dark"] .part-row[aria-pressed="true"] .part-dot{background:#9cca7d;border-color:#9cca7d}
+[data-theme="dark"] .detail-material{color:#9ccb86}
+[data-theme="dark"] .detail-solves{background:#2a1c17;border-color:#4a3027}
+[data-theme="dark"] .detail-solves b{color:#f09478}
+[data-theme="dark"] .control-bar{background:#121b17d9;border-color:#26352d}
+[data-theme="dark"] .explode-range{background:linear-gradient(to right,#86ad68 var(--progress,0%),#2a3830 var(--progress,0%))}
+[data-theme="dark"] .explode-range::-webkit-slider-thumb{background:#eef4ef;border-color:#86ad68;box-shadow:0 0 0 3px #1d2a23}
+[data-theme="dark"] .explode-range::-moz-range-thumb{background:#eef4ef;border-color:#86ad68}
+[data-theme="dark"] .modes{background:#18231e}
+[data-theme="dark"] .mode-button[aria-pressed="true"]{background:#2b3a32;box-shadow:0 2px 6px #00000050}
+[data-theme="dark"] .loading{background:radial-gradient(ellipse,#0e1411f5,#0e141180 60%,transparent)}
+[data-theme="dark"] .loader-ring{border-color:#2b3a32;border-top-color:#9cca7d}
+[data-theme="dark"] .retry{color:#15231a}
+[data-theme="dark"] .status-message{background:#e6eee8;color:#0e1411}
+[data-theme="dark"] .dialog{border-color:#2b3a32;box-shadow:0 20px 100px #000000a0}
+[data-theme="dark"] .dialog::backdrop{background:#02070499}
+[data-theme="dark"] .dialog kbd{background:#202d26;border-color:#32433a}
+[data-theme="dark"] .noscript{background:#151e19}
+[data-theme="dark"] body.is-immersive #viewer{background:radial-gradient(ellipse at 50% 45%,#1b2721 0%,#0e1411 70%)}
+[data-theme="dark"] .immersive-tool{background:#18231ee6;border-color:#2c3b33}
+[data-theme="dark"] .immersive-tool:hover,[data-theme="dark"] .immersive-tool[aria-pressed="true"]{background:#2b3a2a}
+[data-theme="dark"] .immersive-tool.exit{background:#e6eee8;color:#0e1411;border-color:#e6eee8}
+[data-theme="dark"] .immersive-parts{background:#121b17dc;border-color:#2c3b33}
+[data-theme="dark"] .immersive-part:hover{background:#1f2c25}
+[data-theme="dark"] .immersive-part[aria-pressed="true"]{background:var(--accent);color:#15231a}
+[data-theme="dark"] .parts-open .parts-panel{background:#131c18;border-color:#2c3b33;box-shadow:0 15px 70px #000000a0}
+[data-theme="dark"] .parts-backdrop{background:#02070466}
   </style>
 </head>
 <body>
@@ -59,6 +154,8 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 1.9c-1.1.8-1.6 1.1-1.6 2.6M12 17h.01"/></symbol>
     <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-spot" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
     <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -75,7 +172,10 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
   </svg>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Forma Lab, kembali ke awal"><svg class="brand-mark" viewBox="0 0 32 40" aria-hidden="true"><ellipse cx="16" cy="8" rx="12" ry="5"/><path d="M4 8v8c0 7 24 7 24 0V8M4 23c0 7 24 7 24 0M4 30c0 7 24 7 24 0"/></svg><span class="brand-name">forma<span> / lab</span></span></a>
-    <button type="button" class="help-button" id="help-button"><svg aria-hidden="true"><use href="#i-help"/></svg>Cara eksplorasi</button>
+    <div class="header-actions">
+      <label class="theme-toggle"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-label">Mode gelap</span><input type="checkbox" id="theme-toggle" aria-label="Mode gelap"><span class="switch-track" aria-hidden="true"></span></label>
+      <button type="button" class="help-button" id="help-button" aria-label="Cara eksplorasi"><svg aria-hidden="true"><use href="#i-help"/></svg><span class="help-text">Cara eksplorasi</span></button>
+    </div>
   </header>
   <main>
     <section class="workspace" aria-label="Eksplorasi anatomi tumbler">
@@ -117,6 +217,9 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
         <div class="viewer-grid" aria-hidden="true"></div>
         <div class="loading" id="loading" role="status"><div class="loader-ring" id="loader-ring" aria-hidden="true"></div><div class="loading-text" id="loading-text">Menyiapkan ruang eksplorasi 3D…</div><button type="button" class="retry" id="retry" hidden>Coba lagi</button></div>
         <div id="labels"></div>
+        <svg class="zone-lines" id="zone-lines" aria-hidden="true" hidden></svg>
+        <div id="zone-pins" hidden></div>
+        <div class="zone-legend" id="zone-legend" hidden><span><i class="lg lg-hit"></i>Ada di wawancara</span><span><i class="lg lg-guess"></i>Dugaan dari bentuk</span></div>
         <div class="tools" role="group" aria-label="Kontrol tampilan 3D">
           <button type="button" class="icon-button" id="reset-button" title="Atur ulang sudut pandang (R)" aria-label="Atur ulang sudut pandang" disabled><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
           <button type="button" class="icon-button" id="rotate-button" title="Putar otomatis" aria-label="Putar otomatis" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-rotate"/></svg></button>
@@ -126,10 +229,12 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
       <aside class="parts-panel" id="parts-panel" aria-label="Komponen tumbler" aria-labelledby="parts-title">
         <div class="panel-heading"><h2 id="parts-title">Kenali bagiannya</h2><button type="button" class="icon-button" id="close-parts" aria-label="Tutup daftar bagian"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
         <div class="parts-list" id="parts-list"></div>
+        <div class="parts-list" id="zones-list" hidden></div>
         <div class="part-detail" id="part-detail" aria-live="polite" aria-atomic="true">
           <span class="detail-material" id="detail-material">Geser vertikal · dua langkah</span>
           <h3 class="detail-title" id="detail-title">Pengunci geser</h3>
           <p class="detail-description" id="detail-description">Kotak pada sisi depan digeser ke atas untuk melepas pengunci. Tutup tetap tertutup sampai diangkat. Kunci digeser turun setelah tutup ditutup kembali.</p>
+          <p class="detail-solves" id="detail-ev-box" hidden><b>Bukti</b><span id="detail-ev"></span></p>
         </div>
       </aside>
     </section>
@@ -143,6 +248,7 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
         <button type="button" class="mode-button" data-mode="whole" aria-pressed="true" disabled><svg aria-hidden="true"><use href="#i-cup"/></svg>Utuh</button>
         <button type="button" class="mode-button" data-mode="explode" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-layers"/></svg>Bedah</button>
         <button type="button" class="mode-button" data-mode="cut" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-cut"/></svg>Potongan</button>
+        <button type="button" class="mode-button" data-mode="dirt" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-spot"/></svg>Zona kotor</button>
       </div>
     </section>
   </main>
@@ -150,7 +256,7 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
   <dialog class="dialog" id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-head"><h2 id="help-title">Lihat lebih dekat.</h2><button type="button" class="icon-button" id="close-help" aria-label="Tutup panduan"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <p>Geser kotak pengunci ke atas, lalu angkat tutup dengan tangan. Saat selesai, turunkan tutup sebelum menggeser kunci kembali ke bawah.</p>
-    <ul><li><strong>Full interaksi:</strong> pilih mode ini untuk menampilkan bagian botol memenuhi layar. Klik bagian untuk fokus, pilih Semua bagian untuk kembali, dan gunakan scroll atau cubit untuk zoom.</li><li><strong>Pengunci:</strong> tombol geser hanya melepas kunci. Tutup tetap tertutup sampai kamu memilih Angkat tutup, atau mengeklik tutup pada model.</li><li><strong>Putar:</strong> geser model dengan mouse atau satu jari.</li><li><strong>Perbesar:</strong> scroll mouse atau cubit dengan dua jari.</li><li><strong>Bongkar:</strong> geser slider, atau pilih mode Utuh dan Bedah.</li><li><strong>Intip struktur:</strong> pilih Potongan untuk melihat dinding dalam dan susunan tutup.</li><li><strong>Kenali bagian:</strong> klik model, label, atau daftar komponennya.</li><li><strong>Label bagian:</strong> gunakan sakelar di atas model untuk menampilkan atau menyembunyikan nama komponennya.</li><li><strong>Dengan keyboard:</strong> fokuskan area 3D, lalu gunakan <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>+</kbd> / <kbd>−</kbd>, dan <kbd>R</kbd> untuk mereset sudut.</li></ul>
+    <ul><li><strong>Full interaksi:</strong> pilih mode ini untuk menampilkan bagian botol memenuhi layar. Klik bagian untuk fokus, pilih Semua bagian untuk kembali, dan gunakan scroll atau cubit untuk zoom.</li><li><strong>Pengunci:</strong> tombol geser hanya melepas kunci. Tutup tetap tertutup sampai kamu memilih Angkat tutup, atau mengeklik tutup pada model.</li><li><strong>Putar:</strong> geser model dengan mouse atau satu jari.</li><li><strong>Perbesar:</strong> scroll mouse atau cubit dengan dua jari.</li><li><strong>Bongkar:</strong> geser slider, atau pilih mode Utuh dan Bedah.</li><li><strong>Intip struktur:</strong> pilih Potongan untuk melihat dinding dalam dan susunan tutup.</li><li><strong>Zona kotor:</strong> pilih mode Zona kotor untuk melihat titik yang rawan menyimpan kotoran. Merah berarti sudah muncul di wawancara, kuning berarti baru dugaan dari bentuk.</li><li><strong>Kenali bagian:</strong> klik model, label, atau daftar komponennya.</li><li><strong>Label bagian:</strong> gunakan sakelar di atas model untuk menampilkan atau menyembunyikan nama komponennya.</li><li><strong>Dengan keyboard:</strong> fokuskan area 3D, lalu gunakan <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>+</kbd> / <kbd>−</kbd>, dan <kbd>R</kbd> untuk mereset sudut.</li></ul>
   </dialog>
   <noscript><p class="noscript">Aktifkan JavaScript untuk menjelajahi model tumbler 3D.</p></noscript>
   <script type="module">
@@ -159,7 +265,7 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
     const $$ = (s) => [...document.querySelectorAll(s)];
     const viewer = $('#viewer');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const state={target:0,amount:0,cut:false,selected:'lock',labels:true,rotate:false,color:'#355c4c',theta:.48,phi:1.23,zoom:1,unlocked:false,lidOpen:false,slide:0,lidAngle:0,immersive:false,focusPart:null};
+    const state={target:0,amount:0,cut:false,dirt:false,zone:'z-slot',selected:'lock',labels:true,rotate:false,color:'#355c4c',theta:.48,phi:1.23,zoom:1,unlocked:false,lidOpen:false,slide:0,lidAngle:0,immersive:false,focusPart:null};
     const parts=[
       {id:'lid',name:'Tutup berengsel',short:'Tutup engsel',subtitle:'Diangkat dengan tangan.',icon:'p-lid',material:'Flip-top · gerakan manual',description:'Penutup berputar ke belakang pada engsel. Menggeser kunci tidak mengangkat tutup; pengguna tetap perlu mengangkatnya dengan tangan.',rest:[0,1.99,-.72],offset:[0,2.72,0],label:[-.89,.14,.72]},
       {id:'lock',name:'Pengunci geser',short:'Kunci geser',subtitle:'Geser kotak ke atas dahulu.',icon:'p-lock',material:'Geser vertikal · dua langkah',description:'Kotak pada sisi depan digeser ke atas untuk melepas pengunci. Tutup tetap tertutup sampai diangkat. Kunci digeser turun setelah tutup ditutup kembali.',rest:[0,1.77,.88],offset:[1.0,2.05,.10],label:[1.10,-.05,.03]},
@@ -186,7 +292,7 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
 
     function updateMechanismUI(){
       const separated=state.target>.001;
-      const status=separated?'Mode bedah':state.lidOpen?'Tutup terbuka':state.unlocked?'Siap diangkat':'Terkunci';
+      const status=separated?(state.dirt?'Mode zona kotor':'Mode bedah'):state.lidOpen?'Tutup terbuka':state.unlocked?'Siap diangkat':'Terkunci';
       const note=separated?'':state.lidOpen?'Turunkan tutup sebelum mengunci kembali.':state.unlocked?'Kunci lepas. Tutup tetap diangkat manual.':'Geser kunci, lalu angkat tutup secara terpisah.';
       $('#mechanism-status').textContent=status;$('#mechanism-note').textContent=note;$('#mechanism-note').hidden=!note;
       $('#mechanism-panel').dataset.locked=String(!state.unlocked);$('#mechanism-panel').dataset.lid=state.lidOpen?'open':'closed';
@@ -242,18 +348,36 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
     $('#immersive-rotate').addEventListener('click',toggleRotation);
 
     let groups = {}, meshes = [], labelElements = {}, renderer, scene, camera, shellMaterial, cutMode = false, ready = false;
+    let hemi, keyLight, fillLight, rimLight, envs, shadowTex;
     let THREE, toastTimer, animationId, elapsed = 0, lastTime = 0, viewWidth = 1, viewHeight = 1;
     function toast(text){$('#toast').textContent = text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('#toast').classList.remove('show');$('#toast').textContent=''},2200)}
     function selectPart(id,shouldFocus=true){state.selected = id;const p = parts.find(p => p.id === id);$$('.part-row, .part-label').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part === id)));$('#detail-material').textContent=p.material;$('#detail-title').textContent=p.name;$('#detail-description').textContent=p.description;meshes.forEach(m=>{if(m.material.emissive){m.material.emissive.set(m.userData.part === id ? '#628b4a' : '#000000');m.material.emissiveIntensity=m.userData.part === id ? .075 : 0}});if(state.immersive&&shouldFocus)focusProductPart(id)}
     $$('.part-row').forEach(b=>b.addEventListener('click',()=>selectPart(b.dataset.part)));
+    // ===== Zona rawan kotor =====
+    const zones = [
+      {id:'z-slot', part:'head', partName:'Kepala tutup', name:'Alur kunci depan', evidence:false, at:[0,.285,.82], r:.12, sc:[1.5,2.1,.7], an:[0,.285,.83], pin:[-1.17,.35,.9], why:'Kotak kunci berjalan di alur sempit, dan kaitnya masuk ke celah di bawahnya. Sisa minuman bisa masuk dan mengering di sana, sementara spons tidak bisa menjangkau.', ev:'Mirip temuan N4 yang sampai memakai cotton bud, tapi belum jelas bagian mana yang dia maksud.'},
+      {id:'z-sip', part:'head', partName:'Kepala tutup', name:'Lubang minum', evidence:false, at:[0,.30,.42], r:.13, sc:[1.2,.8,1.2], an:[0,.36,.42], pin:[-1.42,.85,.42], why:'Lubang kecil yang dilewati minuman setiap kali diminum. Bagian dalamnya tidak kelihatan dan sulit disikat.', ev:'Mirip masalah sedotan (N8, N21, N26) dan tidak punya sikat (N5, N9, N13, N17, N26).'},
+      {id:'z-stopper', part:'stopper', partName:'Bantalan tutup', name:'Bantalan penutup', evidence:true, at:[0,-.06,.42], r:.14, sc:[1.1,.9,1.1], an:[0,-.06,.42], pin:[2.25,-.3,.42], why:'Bantalan karet menempel di bawah tutup dan menyentuh sisa minuman setiap kali tutup menutup. Lembap, jarang terlihat, dan mudah berjamur.', ev:'Karet berjamur (N27).'},
+      {id:'z-thread', part:'head', partName:'Kepala tutup', name:'Ulir kepala ke leher', evidence:false, torus:[.63,.045], at:[0,-.06,0], an:[0,-.06,.63], pin:[-1.37,-.45,.5], why:'Ulir membentuk alur spiral yang menahan air. Kalau kepala tidak dilepas dan dibilas, sisa minuman mengering di sela ulir.', ev:'Belum ada di wawancara. Perlu dicek lewat tes.'},
+      {id:'z-hinge', part:'head', partName:'Kepala tutup', name:'Engsel belakang', evidence:false, at:[0,.44,-.72], r:.1, sc:[2.6,1,1], an:[.2,.44,-.72], pin:[1.55,1.15,-.72], why:'Engsel punya celah kecil di antara tiga bagian putarnya. Air dan kotoran bisa masuk ke celah itu tanpa terlihat dari luar.', ev:'Belum ada di wawancara. Perlu dicek lewat tes.'},
+      {id:'z-bottom', part:'body', partName:'Badan silinder', name:'Sudut dasar dalam', evidence:true, torus:[.68,.075], at:[0,-1.88,0], an:[0,-1.88,.68], pin:[1.25,-1.55,.62], why:'Dasar membulat dan sudut bawahnya paling jauh dari jangkauan tangan dan spons, walaupun bahu sudah bisa dilepas.', ev:'Tidak punya sikat (N5, N9, N13, N17, N26).'}
+    ];
+    let zoneObjs = {}, pinEls = {}, lineEls = {};
+    $('#zones-list').innerHTML = zones.map((z,i) => `<button type="button" class="part-row zone-row ${z.evidence?'hit':'guess'}" data-zone="${z.id}" aria-pressed="false"><span class="part-symbol"><span class="zone-num ${z.evidence?'hit':'guess'}">${i+1}</span></span><span><span class="part-title">${z.name}</span><span class="part-subtitle">${z.partName} · ${z.evidence?'Ada di wawancara':'Dugaan dari bentuk'}</span></span><span class="part-dot" aria-hidden="true"></span></button>`).join('');
+    $$('.zone-row').forEach(b=>b.addEventListener('click',()=>selectZone(b.dataset.zone)));
+    function selectZone(id){state.zone=id;const z=zones.find(z=>z.id===id);$$('.zone-row, .zone-pin').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.zone===id)));$('#detail-material').textContent=`${z.partName} · ${z.evidence?'Ada di wawancara':'Dugaan dari bentuk'}`;$('#detail-title').textContent=z.name;$('#detail-description').textContent=z.why;$('#detail-ev').textContent=z.ev;$('#detail-ev-box').hidden=false}
+    function applyXray(on){const seen=new Set();meshes.forEach(m=>{const mat=m.material;if(seen.has(mat))return;seen.add(mat);mat.transparent=on;mat.opacity=on?.45:1;mat.depthWrite=!on;mat.needsUpdate=true});if(logoMesh)logoMesh.visible=!cutMode&&!on}
+    function applyDirtUI(){const on=state.dirt;document.body.classList.toggle('dirt',on);$('#parts-list').hidden=on;$('#zones-list').hidden=!on;$('#parts-title').textContent=on?'Zona rawan kotor':'Kenali bagiannya';$('#zone-pins').hidden=!on;$('#zone-lines').toggleAttribute('hidden',!on);$('#zone-legend').hidden=!on;$('.viewer-heading .label-toggle').style.visibility=on?'hidden':'visible';applyXray(on);if(on){meshes.forEach(m=>{if(m.material.emissive){m.material.emissive.set('#000000');m.material.emissiveIntensity=0}});selectZone(state.zone)}else{$('#detail-ev-box').hidden=true;selectPart(state.selected,false)}}
+    function buildZones(){const pins=$('#zone-pins');zones.forEach((z,i)=>{const mat=new THREE.MeshBasicMaterial({color:z.evidence?0xe2553f:0xeab13a,transparent:true,opacity:.5,depthWrite:false});const geo=z.torus?new THREE.TorusGeometry(z.torus[0],z.torus[1],12,64):new THREE.SphereGeometry(z.r,24,18);const mesh=new THREE.Mesh(geo,mat);if(z.torus)mesh.rotation.x=Math.PI/2;if(z.sc)mesh.scale.set(...z.sc);mesh.position.set(...z.at);mesh.renderOrder=5;mesh.visible=false;mesh.userData.zone=z.id;groups[z.part].add(mesh);zoneObjs[z.id]={mesh,base:mesh.scale.clone()};const pin=document.createElement('button');pin.type='button';pin.className=`zone-pin ${z.evidence?'hit':'guess'}`;pin.dataset.zone=z.id;pin.textContent=String(i+1);pin.setAttribute('aria-label',`Zona ${i+1}: ${z.name}`);pin.setAttribute('aria-pressed',String(z.id===state.zone));pin.addEventListener('pointerdown',e=>e.stopPropagation());pin.addEventListener('click',()=>selectZone(z.id));pins.append(pin);pinEls[z.id]=pin;const ns='http://www.w3.org/2000/svg',col=z.evidence?'#e2553f':'#eab13a',ln=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');ln.setAttribute('stroke',col);dot.setAttribute('r','3.5');dot.setAttribute('fill',col);dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width','1.2');$('#zone-lines').append(ln,dot);lineEls[z.id]={ln,dot}})}
+    function updateZones(){if(state.dirt){const v=new THREE.Vector3(),a=new THREE.Vector3();zones.forEach((z,i)=>{const o=zoneObjs[z.id],pin=pinEls[z.id],L=lineEls[z.id];if(!o)return;const sel=state.zone===z.id,pulse=reducedMotion?0:Math.sin(elapsed*3.2+i)*.08;o.mesh.visible=true;o.mesh.scale.copy(o.base).multiplyScalar(1+pulse+(sel?.2:0));o.mesh.material.opacity=sel?.85:.5+pulse;v.set(...z.pin);const q=groups[z.part].localToWorld(v).project(camera);const x=Math.max(18,Math.min(viewWidth-18,(q.x*.5+.5)*viewWidth)),y=Math.max(57,Math.min(viewHeight-63,(-q.y*.5+.5)*viewHeight));pin.style.left=`${x}px`;pin.style.top=`${y}px`;pin.style.visibility=q.z>1?'hidden':'visible';a.set(...(z.an||z.at));const w=groups[z.part].localToWorld(a).project(camera);const ax=(w.x*.5+.5)*viewWidth,ay=(-w.y*.5+.5)*viewHeight;L.ln.setAttribute('x1',ax);L.ln.setAttribute('y1',ay);L.ln.setAttribute('x2',x);L.ln.setAttribute('y2',y);L.dot.setAttribute('cx',ax);L.dot.setAttribute('cy',ay);const vis=q.z>1||w.z>1?'hidden':'visible';L.ln.style.visibility=vis;L.dot.style.visibility=vis;L.ln.style.opacity=sel?1:.7})}else{Object.values(zoneObjs).forEach(o=>{o.mesh.visible=false})}}
     $('#help-button').addEventListener('click',()=>$('#help-dialog').showModal());
     $('#close-help').addEventListener('click',()=>$('#help-dialog').close());
     $('#help-dialog').addEventListener('click',e=>{const rect=e.currentTarget.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)e.currentTarget.close()});
     $$('.swatch').forEach(b=>b.addEventListener('click',()=>{state.color=b.dataset.color;if(shellMaterial)shellMaterial.color.set(state.color);if(capMaterial)capMaterial.color.set(state.color).multiplyScalar(.62);if(neckMaterial)neckMaterial.color.set(state.color).multiplyScalar(.73);if(lidMaterial)lidMaterial.color.set(state.color).multiplyScalar(.70);$$('.swatch').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));$('#finish-name').textContent=b.dataset.name}));
     function setAmount(value){state.target=Math.max(0,Math.min(1,value));const percent=Math.round(state.target*100);$('#explode-range').value=percent;$('#explode-range').style.setProperty('--progress',`${percent}%`);$('#explode-range').setAttribute('aria-valuetext',`${percent} persen terurai`);$('#explode-value').value=`${percent}%`;if(state.target>.001)Object.assign(state,nextMechanism(state,'reset'));updateModeUI();updateMechanismUI()}
-    function updateModeUI(){const mode=state.cut?'cut':state.target<.005?'whole':'explode';$$('.mode-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('#view-status').textContent=mode==='cut'?'Mode potongan':mode==='whole'?'Mode utuh':'Mode bedah'}
+    function updateModeUI(){const mode=state.dirt?'dirt':state.cut?'cut':state.target<.005?'whole':'explode';$$('.mode-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('#view-status').textContent=mode==='dirt'?'Mode zona kotor':mode==='cut'?'Mode potongan':mode==='whole'?'Mode utuh':'Mode bedah'}
     $('#explode-range').addEventListener('input',e=>setAmount(Number(e.target.value)/100));
-    function setMode(mode){state.cut=mode==='cut';if(ready&&state.cut!==cutMode)rebuildShells();Object.assign(state,nextMechanism(state,'reset'));setAmount(mode==='explode'?1:0);if(mode==='cut')toast('Lihat bagian dalam kepala dan leher');updateMechanismUI()}
+    function setMode(mode){const wasDirt=state.dirt;state.cut=mode==='cut';state.dirt=mode==='dirt';if(ready&&state.cut!==cutMode)rebuildShells();Object.assign(state,nextMechanism(state,'reset'));setAmount(mode==='explode'||mode==='dirt'?1:0);if(mode==='cut')toast('Lihat bagian dalam kepala dan leher');if(state.dirt!==wasDirt)applyDirtUI();if(state.dirt&&!wasDirt)toast('Merah: ada di wawancara. Kuning: dugaan dari bentuk');updateMechanismUI()}
     $$('.mode-button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
     $('#explore-button')?.addEventListener('click',()=>{setMode('explode');if(innerWidth<481)viewer.scrollIntoView({behavior:reducedMotion?'instant':'smooth',block:'center'})});
     $('#rotate-button').addEventListener('click',()=>{toggleRotation();toast(state.rotate?'Putar otomatis aktif':'Putar otomatis dijeda')});
@@ -367,14 +491,15 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
       ring(.801,.012,metalMaterial,'body',.515);
       const footMaterial=new THREE.MeshStandardMaterial({color:'#304234',roughness:.95});ring(.735,.024,footMaterial,'body',-2.065);
       selectPart(state.selected,false);
+      buildZones();
     }
 
-    function makeEnvironment(){
+    function makeEnvironment(dark){const P=dark?{sky:'#26372f',hor:'#18241e',hor2:'#0a100d',floor:'#131c17',edge:'#18241e',s1:'#eaf3ee',s2:'#3a4c43',s3:'#dce9e1',s4:'#58705f'}:{sky:'#d9e4df',hor:'#dce3dd',hor2:'#9ba89c',floor:'#c9d0c8',edge:'#d8dfd8',s1:'#ffffff',s2:'#65756c',s3:'#ffffff',s4:'#a3b4ab'};
       const cvs=document.createElement('canvas');cvs.width=1024;cvs.height=512;
       const ctx=cvs.getContext('2d');const bg=ctx.createLinearGradient(0,0,0,512);
-      bg.addColorStop(0,'#d9e4df');bg.addColorStop(.47,'#dce3dd');bg.addColorStop(.52,'#9ba89c');bg.addColorStop(1,'#c9d0c8');ctx.fillStyle=bg;ctx.fillRect(0,0,1024,512);
-      const strip=(x,w,color)=>{const g=ctx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#d8dfd8');g.addColorStop(.22,color);g.addColorStop(.78,color);g.addColorStop(1,'#d8dfd8');ctx.fillStyle=g;ctx.fillRect(x,0,w,512)};
-      strip(80,145,'#ffffff');strip(360,65,'#65756c');strip(525,205,'#ffffff');strip(840,65,'#a3b4ab');
+      bg.addColorStop(0,P.sky);bg.addColorStop(.47,P.hor);bg.addColorStop(.52,P.hor2);bg.addColorStop(1,P.floor);ctx.fillStyle=bg;ctx.fillRect(0,0,1024,512);
+      const strip=(x,w,color)=>{const g=ctx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,P.edge);g.addColorStop(.22,color);g.addColorStop(.78,color);g.addColorStop(1,P.edge);ctx.fillStyle=g;ctx.fillRect(x,0,w,512)};
+      strip(80,145,P.s1);strip(360,65,P.s2);strip(525,205,P.s3);strip(840,65,P.s4);
       const texture=new THREE.CanvasTexture(cvs);texture.mapping=THREE.EquirectangularReflectionMapping;texture.colorSpace=THREE.SRGBColorSpace;
       const pmrem=new THREE.PMREMGenerator(renderer);const result=pmrem.fromEquirectangular(texture);texture.dispose();pmrem.dispose();return result.texture;
     }
@@ -392,7 +517,8 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
 
 
     let shadowPlane;
-    function makeShadow(){const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');const g=ctx.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(40,60,35,.22)');g.addColorStop(.34,'rgba(40,60,35,.14)');g.addColorStop(1,'rgba(40,60,35,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);shadowPlane=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));shadowPlane.rotation.x=-Math.PI/2;shadowPlane.position.y=-2.43;scene.add(shadowPlane)}
+    function shadowTexture(rgb,a1,a2){const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');const g=ctx.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${rgb},${a1})`);g.addColorStop(.34,`rgba(${rgb},${a2})`);g.addColorStop(1,`rgba(${rgb},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+    function makeShadow(){shadowTex={light:shadowTexture('40,60,35',.22,.14),dark:shadowTexture('0,0,0',.6,.38)};shadowPlane=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),new THREE.MeshBasicMaterial({map:shadowTex[currentTheme()],transparent:true,depthWrite:false}));shadowPlane.rotation.x=-Math.PI/2;shadowPlane.position.y=-2.43;scene.add(shadowPlane)}
     let pointerStart=null,pointers=new Map(),lastPinch=0,dragged=false,dragPart=null;
     function bindCameraControls(){
       const canvas=renderer.domElement,raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
@@ -422,7 +548,7 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
         if(!pointers.has(e.pointerId))return;
         const canPick=!dragged&&pointers.size===1&&e.type==='pointerup';pointers.delete(e.pointerId);
         if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
-        if(canPick){const id=pick(e.clientX,e.clientY);if(id){selectPart(id);if(state.target<.001&&id==='lock')useMechanism('slide');else if(state.target<.001&&(id==='lid'||id==='stopper'))useMechanism('lift')}}
+        if(canPick){if(state.dirt){const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const zh=raycaster.intersectObjects(Object.values(zoneObjs).map(o=>o.mesh),false);if(zh.length)selectZone(zh[0].object.userData.zone)}else{const id=pick(e.clientX,e.clientY);if(id){selectPart(id);if(state.target<.001&&id==='lock')useMechanism('slide');else if(state.target<.001&&(id==='lid'||id==='stopper'))useMechanism('lift')}}}
         if(!pointers.size){pointerStart=null;dragPart=null}
       }
       canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
@@ -546,9 +672,45 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
       const cameraTarget=cameraMotion.target;dist=cameraMotion.distance;
       camera.position.set(cameraTarget.x+dist*Math.sin(state.phi)*Math.sin(state.theta),cameraTarget.y+dist*Math.cos(state.phi),cameraTarget.z+dist*Math.sin(state.phi)*Math.cos(state.theta));
       camera.lookAt(cameraTarget);camera.updateMatrixWorld();scene.updateMatrixWorld();shadowPlane.visible=!(state.immersive&&state.focusPart);renderer.render(scene,camera);
-      for(const p of parts){const element=labelElements[p.id];const show=state.labels&&!(state.immersive&&state.focusPart)&&(e>.2||p.id===state.selected);element.classList.toggle('off',!show);element.tabIndex=show?0:-1;element.setAttribute('aria-hidden',String(!show));if(!show)continue;const offset=new THREE.Vector3(...p.label);const pos=groups[p.id].localToWorld(offset).project(camera);const x=(pos.x*.5+.5)*viewWidth,y=(-pos.y*.5+.5)*viewHeight;projected[p.id]={x,y};element.style.left=`${Math.max(element.offsetWidth/2+8,Math.min(viewWidth-element.offsetWidth/2-8,x))}px`;element.style.top=`${Math.max(57,Math.min(viewHeight-63,y))}px`;element.style.visibility=pos.z>1?'hidden':'visible'}
+      for(const p of parts){const element=labelElements[p.id];const show=state.labels&&!state.dirt&&!(state.immersive&&state.focusPart)&&(e>.2||p.id===state.selected);element.classList.toggle('off',!show);element.tabIndex=show?0:-1;element.setAttribute('aria-hidden',String(!show));if(!show)continue;const offset=new THREE.Vector3(...p.label);const pos=groups[p.id].localToWorld(offset).project(camera);const x=(pos.x*.5+.5)*viewWidth,y=(-pos.y*.5+.5)*viewHeight;projected[p.id]={x,y};element.style.left=`${Math.max(element.offsetWidth/2+8,Math.min(viewWidth-element.offsetWidth/2-8,x))}px`;element.style.top=`${Math.max(57,Math.min(viewHeight-63,y))}px`;element.style.visibility=pos.z>1?'hidden':'visible'}
+      updateZones();
     }
-    async function init(){try{THREE=await loadThree();scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(33,1,.1,80);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.domElement.setAttribute('aria-hidden','true');viewer.prepend(renderer.domElement);scene.environment=makeEnvironment();scene.add(new THREE.HemisphereLight('#ffffff','#7f927c',2.8));const key=new THREE.DirectionalLight('#fff8e9',3.2);key.position.set(-3,6,5);scene.add(key);const fill=new THREE.DirectionalLight('#e3f0ec',2);fill.position.set(5,3,-4);scene.add(fill);buildTumbler();makeShadow();bindCameraControls();resize();new ResizeObserver(resize).observe(viewer);ready=true;$$('.mode-button, .tools button, #explode-range, #explore-button, #labels-toggle, #enter-immersive').forEach(b=>b.disabled=false);$('#loading').hidden=true;setAmount(state.target);updateMechanismUI();animationId=requestAnimationFrame(animate);window.addEventListener('pagehide',()=>cancelAnimationFrame(animationId));window.addEventListener('pageshow',e=>{if(e.persisted){lastTime=0;animationId=requestAnimationFrame(animate)}})}catch(error){console.error(error);$('#loading').classList.add('failed');$('#loader-ring').hidden=true;$('#loading-text').textContent=error.message.includes('Three.js')?error.message:'Browser belum dapat menjalankan 3D. Coba Chrome atau Edge terbaru dan aktifkan akselerasi grafis.';$('#retry').hidden=false}}
+    // ===== Tema terang / gelap =====
+    const themeToggle = $('#theme-toggle');
+    const T3 = {
+      light:{hemi:['#ffffff','#7f927c',2.8],key:['#fff8e9',3.2],fill:['#e3f0ec',2],rim:0,exposure:1.15,env:1},
+      dark:{hemi:['#a9c4b6','#0d1511',1.5],key:['#fff0d8',2.7],fill:['#9fc4bb',1.1],rim:2.4,exposure:1.05,env:.8}
+    };
+    function currentTheme(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
+    function apply3DTheme(){
+      if(!scene||!hemi||!envs)return;
+      const t=currentTheme(),c=T3[t];
+      hemi.color.set(c.hemi[0]);hemi.groundColor.set(c.hemi[1]);hemi.intensity=c.hemi[2];
+      keyLight.color.set(c.key[0]);keyLight.intensity=c.key[1];
+      fillLight.color.set(c.fill[0]);fillLight.intensity=c.fill[1];
+      rimLight.intensity=c.rim;
+      renderer.toneMappingExposure=c.exposure;
+      scene.environment=envs[t];scene.environmentIntensity=c.env;
+      if(shadowPlane&&shadowTex)shadowPlane.material.map=shadowTex[t];
+    }
+    function setTheme(t,save){
+      document.documentElement.dataset.theme=t;
+      themeToggle.checked=t==='dark';
+      $('meta[name="theme-color"]').content=t==='dark'?'#0e1411':'#edf1ee';
+      if(save){try{localStorage.setItem('forma-theme',t)}catch(e){}}
+      apply3DTheme();
+    }
+    themeToggle.checked=currentTheme()==='dark';
+    themeToggle.addEventListener('change',()=>{
+      const root=document.documentElement;root.classList.add('theme-anim');
+      setTheme(themeToggle.checked?'dark':'light',true);
+      setTimeout(()=>root.classList.remove('theme-anim'),400);
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{
+      let saved=null;try{saved=localStorage.getItem('forma-theme')}catch(_){}
+      if(!saved)setTheme(e.matches?'dark':'light',false);
+    });
+    async function init(){try{THREE=await loadThree();scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(33,1,.1,80);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.domElement.setAttribute('aria-hidden','true');viewer.prepend(renderer.domElement);envs={light:makeEnvironment(false),dark:makeEnvironment(true)};hemi=new THREE.HemisphereLight('#ffffff','#7f927c',2.8);scene.add(hemi);keyLight=new THREE.DirectionalLight('#fff8e9',3.2);keyLight.position.set(-3,6,5);scene.add(keyLight);fillLight=new THREE.DirectionalLight('#e3f0ec',2);fillLight.position.set(5,3,-4);scene.add(fillLight);rimLight=new THREE.DirectionalLight('#a8f0d8',0);rimLight.position.set(-4,2.5,-6);scene.add(rimLight);buildTumbler();makeShadow();apply3DTheme();bindCameraControls();resize();new ResizeObserver(resize).observe(viewer);ready=true;$$('.mode-button, .tools button, #explode-range, #explore-button, #labels-toggle, #enter-immersive').forEach(b=>b.disabled=false);$('#loading').hidden=true;setAmount(state.target);updateMechanismUI();animationId=requestAnimationFrame(animate);window.addEventListener('pagehide',()=>cancelAnimationFrame(animationId));window.addEventListener('pageshow',e=>{if(e.persisted){lastTime=0;animationId=requestAnimationFrame(animate)}})}catch(error){console.error(error);$('#loading').classList.add('failed');$('#loader-ring').hidden=true;$('#loading-text').textContent=error.message.includes('Three.js')?error.message:'Browser belum dapat menjalankan 3D. Coba Chrome atau Edge terbaru dan aktifkan akselerasi grafis.';$('#retry').hidden=false}}
     $('#retry').addEventListener('click',()=>location.reload());
     updateMechanismUI();
     syncImmersiveUI();
