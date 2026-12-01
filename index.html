@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,13 +11,13 @@
       document.documentElement.dataset.theme=t;
       document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#0e1114':'#edeff1'})();
   </script>
-  <meta name="description" content="Prototype tumbler 3D dengan pengunci kotak geser ke atas dan tutup engsel yang dibuka manual dalam dua langkah.">
-  <title>Tumbler 3D — Mudah dibersihkan, mudah digunakan</title>
+  <meta name="description" content="3D tumbler prototype with a slide-up box lock and a hinged lid that opens by hand in two steps.">
+  <title>3D Tumbler: Easy to clean, easy to use</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..900&display=swap">
   <style>
-:root{--bg:#edeff1;--ink:#202f3b;--muted:#6e767c;--line:#d7dcdf;--accent:#9bcaef;--white:#fafbfc;font-family:"Google Sans Flex","Google Sans",Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
+:root{--bg:#edeff1;--ink:#202f3b;--muted:#6e767c;--line:#d7dcdf;--accent:#9bcaef;--white:#fafbfc;--head:"Google Sans Flex","Segoe UI",Arial,sans-serif;font-family:"Google Sans Flex","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(0,1fr)}button,input{font:inherit}button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;opacity:.43}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2c72a7;outline-offset:3px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}button svg{pointer-events:none}[hidden]{display:none!important}
 .site-header{height:52px;margin:0 3.2%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px;min-width:0}
@@ -31,7 +31,7 @@ h1{font-size:clamp(22px,2.28vw,39px);font-weight:450;line-height:1.18;letter-spa
 .mechanism-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.mechanism-heading strong{font-size:12px;font-weight:600}#mechanism-status{font-size:10px;background:#dde4ea;border-radius:20px;padding:4px 7px;white-space:nowrap;color:#5c6871}.unlocked #mechanism-status{background:#9bcaef;color:#2c4050}.lid-open #mechanism-status{background:#d0dce6}
 .mechanism-action{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;min-height:35px;font-size:12px;line-height:1.4;border:1px solid #d1dbe2;border-radius:9px;background:#fff;text-align:left;margin-top:5px;transition:background .2s}.mechanism-action svg{width:15px;height:15px}.mechanism-action:hover:enabled{background:#dfecf6}.mechanism-action[aria-pressed="true"]{background:#d7e8f5}#mechanism-note{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0 0}
 .immersive-launch{display:flex;align-items:center;justify-content:center;gap:8px;max-width:286px;width:100%;padding:10px 13px;min-height:37px;background:var(--ink);color:#eff5f9;border:0;border-radius:11px;font-size:12px;font-weight:500;margin-top:10px;transition:background .2s}.immersive-launch:hover{background:#234d6e}.immersive-launch svg{width:16px;height:16px}
-.finish-picker{margin-top:16px}.finish-label{font-size:12px;color:var(--muted);margin-bottom:10px}.finish-label span{color:var(--ink);margin-left:9px}.swatches{display:flex;gap:9px}.swatch{width:27px;height:27px;border:5px solid var(--bg);outline:1px solid transparent;border-radius:50%;background:var(--swatch);padding:0;transition:outline-color .2s,transform .2s}.swatch:hover{transform:scale(1.1)}.swatch[aria-pressed="true"]{outline-color:var(--ink)}
+.finish-picker{margin-top:16px}.finish-label{font-size:12px;color:var(--muted);margin-bottom:10px}.finish-label #finish-name{color:var(--ink);margin-left:9px}.swatches{display:flex;gap:9px}.swatch{width:27px;height:27px;border:5px solid var(--bg);outline:1px solid transparent;border-radius:50%;background:var(--swatch);padding:0;transition:outline-color .2s,transform .2s}.swatch:hover{transform:scale(1.1)}.swatch[aria-pressed="true"]{outline-color:var(--ink)}
 .viewer{position:relative;min-width:0;min-height:0;height:100%;align-self:stretch;isolation:isolate;outline:none;touch-action:none}.viewer::before{content:"";position:absolute;inset:12% -4% 8%;border-radius:50%;background:radial-gradient(ellipse,#d8dee3 0%,#e3e8eb 44%,transparent 70%);z-index:-1;pointer-events:none}.viewer canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}.viewer canvas:active{cursor:grabbing}
 .viewer-heading{position:absolute;left:12px;top:13px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:var(--muted);z-index:2;pointer-events:none}.viewer-heading .live{display:flex;align-items:center;gap:6px;white-space:nowrap}.viewer-heading .live::before{content:"";width:5px;height:5px;border-radius:50%;background:#4e83ac}
 .label-toggle{display:inline-flex;align-items:center;gap:8px;position:relative;padding:7px 10px;background:#f5f8fbe8;border:1px solid #d4dade;border-radius:30px;font-size:11px;color:var(--ink);pointer-events:auto;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px)}.label-toggle svg{width:13px;height:13px}.label-toggle input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.label-toggle:has(input:focus-visible){outline:3px solid #2c72a7;outline-offset:4px}.label-toggle:has(input:disabled){opacity:.43}.switch-track{width:27px;height:16px;border-radius:20px;background:#cad1d7;position:relative;transition:background .2s;pointer-events:none}.switch-track::after{content:"";position:absolute;width:10px;height:10px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #202f3b20;transition:transform .2s}.label-toggle input:checked+.switch-track{background:#42749b}.label-toggle input:checked+.switch-track::after{transform:translateX(11px)}
@@ -50,9 +50,76 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
 @media(max-height:720px) and (min-width:701px){.intro-copy{font-size:13px;line-height:1.55;margin-bottom:12px}h1{margin-bottom:12px}.mechanism-panel{padding:9px}.mechanism-action{padding:7px 9px;min-height:32px}.finish-picker{margin-top:12px}.part-subtitle{display:none}.part-row{padding-top:7px;padding-bottom:7px}.part-detail{padding-top:12px}.detail-description{font-size:12px;line-height:1.6}.detail-title{font-size:19px}.panel-heading{margin-bottom:8px}}
 @media(max-height:560px) and (min-width:701px){body{grid-template-rows:44px minmax(0,1fr)}.site-header{height:44px}.intro-copy,#mechanism-note,.detail-material{display:none}.mechanism-panel{padding:8px}.finish-label{margin-bottom:6px}.immersive-launch{min-height:32px;padding:8px 10px}.part-row{padding-top:4px;padding-bottom:4px}.part-symbol,.part-symbol svg{width:22px;height:22px}.part-title{font-size:12px}.detail-description{font-size:11px;line-height:1.5}.detail-title{font-size:17px;margin:5px 0}.part-detail{padding-top:8px}}
 @media(max-width:1000px),(max-height:560px){main{padding-right:18px;padding-left:18px}.workspace{grid-template-columns:minmax(220px,.84fr) minmax(0,1.22fr);gap:14px}.parts-panel{display:none}.parts-toggle{display:flex;position:absolute;z-index:4;top:13px;right:8px;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4dade;border-radius:30px;background:#f5f8fbe8;font-size:11px}.parts-toggle svg{width:14px;height:14px}.viewer-heading{right:95px}.viewer-heading .live{display:none}.panel-heading #close-parts{display:grid}.parts-open .parts-panel{display:block;position:fixed;right:14px;bottom:85px;width:min(370px,calc(100vw - 28px));max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:16px;z-index:80;background:#f4f7fa;border:1px solid #c7d3dc;border-radius:20px;box-shadow:0 15px 70px #19293630}.parts-open .parts-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.parts-open .part-row{grid-template-columns:23px 1fr 6px;gap:6px;min-height:48px;padding:7px 5px}.parts-open .part-symbol,.parts-open .part-symbol svg{width:22px;height:22px}.parts-open .part-title{font-size:12px}.parts-open .part-subtitle{display:none}.parts-open .part-detail{padding-top:12px}.parts-open .detail-title{font-size:20px}.parts-open .detail-description{font-size:13px;line-height:1.6}.parts-open .panel-heading{margin-bottom:8px}.immersive-toolbar{top:16px;left:18px;right:18px;flex-wrap:wrap;gap:11px}.immersive-heading{max-width:none;flex-basis:100%;padding-top:0}.immersive-heading strong{font-size:19px}.immersive-actions{margin-left:auto}.immersive-parts{bottom:16px;max-width:calc(100% - 28px)}}
-@media(max-width:700px){body{grid-template-rows:46px minmax(0,1fr)}.site-header{height:46px;margin:0 15px}.brand-name{font-size:20px}.brand-mark{width:22px;height:25px}.help-button{font-size:11px}.help-button svg{width:14px}main{padding:0 14px 10px;grid-template-rows:minmax(0,1fr)68px;gap:7px}.workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0}.intro{grid-row:1;grid-column:1;align-self:stretch;padding:11px 0 7px;display:grid;grid-template-columns:minmax(0,1fr)108px;grid-template-rows:auto auto auto;gap:7px 10px}.intro-copy{display:none}h1{grid-column:1;grid-row:1 / 3;align-self:center;font-size:clamp(19px,5.6vw,28px);line-height:1.2;letter-spacing:-.055em;margin:0}.immersive-launch{grid-column:2;grid-row:1;margin:0;width:108px;min-height:30px;font-size:10px;padding:7px 8px;gap:5px;border-radius:9px}.immersive-launch svg{width:13px;height:13px}.finish-picker{grid-column:2;grid-row:2;margin:0;align-self:center}.finish-label{display:none}.swatches{gap:7px;justify-content:center}.swatch{width:21px;height:21px;border-width:4px}.mechanism-panel{grid-column:1 / 3;grid-row:3;max-width:none;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 6px;padding:8px 10px;border-radius:12px}.mechanism-heading{grid-column:1 / 3;margin-bottom:4px}.mechanism-heading strong{font-size:11px}#mechanism-status{font-size:9px;padding:3px 7px}.mechanism-action{min-height:30px;margin:0;padding:6px 8px;font-size:11px;gap:7px}.mechanism-action svg{width:13px;height:13px}#mechanism-note{display:none}.viewer{grid-column:1;grid-row:2;height:100%;min-height:0;width:100%;margin:0}.viewer-heading{top:6px;left:0;right:90px}.parts-toggle{top:6px;right:0}.tools{right:0;bottom:8px;flex-direction:row;gap:6px}.icon-button{width:32px;height:32px}.part-label{font-size:10px;padding:5px 7px}.control-bar{height:68px;padding:9px 11px;gap:12px;border-radius:15px}.modes{padding:3px;gap:0}.mode-button{font-size:11px;padding:9px 10px;gap:4px}.mode-button svg{width:13px;height:13px}.control-divider{display:none}.range-meta{font-size:10px;gap:4px}.range-meta .range-end{display:none}.explode-range{margin:7px 0}.parts-open .parts-panel{right:12px;bottom:84px;width:calc(100vw - 24px);padding:14px;max-height:calc(100dvh - 100px)}.immersive-toolbar{top:14px;left:14px;right:14px;gap:10px}.immersive-heading strong{font-size:18px}.immersive-heading span{font-size:11px}.immersive-actions{width:100%;justify-content:flex-end;gap:4px}.immersive-tool{min-height:32px;padding:7px 8px;font-size:11px;gap:5px}.immersive-tool svg{width:14px;height:14px}.immersive-tool.square,#immersive-overview,#immersive-labels,#exit-immersive{width:32px;padding:8px}#immersive-overview span,#immersive-labels span,#exit-immersive span{display:none}.immersive-parts{bottom:13px;max-width:calc(100% - 24px)}.immersive-part{font-size:11px;padding:9px 10px}.immersive-part svg{width:16px;height:16px}.status-message{max-width:calc(100% - 30px);white-space:normal;text-align:center;bottom:8px;font-size:11px}}
-@media(max-width:370px){.intro{grid-template-columns:minmax(0,1fr)99px;gap:6px 8px}h1{font-size:19px}.immersive-launch{width:99px;font-size:9px;gap:4px}.mechanism-action{font-size:10px}.control-bar{gap:8px;padding:8px}.mode-button{padding:8px;font-size:10px}.mode-button svg{display:none}.immersive-tool{font-size:10px;gap:4px}.immersive-actions{gap:3px}}
-@media(max-height:620px) and (max-width:700px){.intro{padding-top:7px;padding-bottom:4px;gap:5px 10px}h1{font-size:clamp(18px,5.4vw,21px)}.mechanism-panel{padding:6px 9px}.mechanism-heading{margin-bottom:3px}.mechanism-action{min-height:28px}.control-bar{height:58px}main{grid-template-rows:minmax(0,1fr)58px;gap:4px}.parts-open .parts-panel{bottom:70px;max-height:calc(100dvh - 80px)}.parts-open .detail-description{font-size:12px;line-height:1.5}}
+@media(max-width:700px){
+body{grid-template-rows:46px minmax(0,1fr)}
+.site-header{height:46px;margin:0 14px}
+.help-button{font-size:11px}
+main{padding:0 14px calc(10px + env(safe-area-inset-bottom));grid-template-rows:minmax(0,1fr) auto;gap:8px}
+.workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0}
+.intro{position:static;grid-row:1;grid-column:1;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title full" "mech mech";align-items:center;gap:9px 10px;padding:10px 0 8px}
+.intro-copy{display:none}
+h1{grid-area:title;margin:0;font-size:clamp(18px,5.4vw,24px);line-height:1.2;letter-spacing:-.03em}
+h1 span,h1 em{white-space:normal}
+.immersive-launch{grid-area:full;width:auto;max-width:none;margin:0;min-height:34px;padding:8px 13px;gap:6px;font-size:11px;border-radius:10px;white-space:nowrap}
+.immersive-launch svg{width:14px;height:14px}
+.mechanism-panel{grid-area:mech;width:100%;max-width:none;padding:0;border-radius:13px}
+.mechanism-heading{position:relative;justify-content:flex-start;gap:8px;margin:0;padding:8px 8px 8px 12px}
+.mechanism-heading strong{font-size:12px;white-space:nowrap}
+#mechanism-status{margin-left:auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10px;padding:4px 8px}
+.mech-toggle{display:grid;place-items:center;flex:none;width:28px;height:28px;border:0;padding:0;background:none;color:var(--muted)}
+.mech-toggle::after{content:"";position:absolute;inset:0}
+.mech-toggle svg{width:18px;height:18px;transition:transform .2s}
+.mechanism-panel.is-open .mech-toggle svg{transform:rotate(180deg)}
+.mechanism-body{display:none;padding:0 10px 10px}
+.mechanism-panel.is-open .mechanism-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mechanism-action{flex-direction:column;justify-content:center;gap:5px;min-height:60px;margin:0;padding:8px 4px;font-size:11px;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.mechanism-action svg{width:18px;height:18px}
+#mechanism-note{display:none}
+.viewer{grid-column:1;grid-row:2;height:100%;min-height:0;width:100%;margin:0}
+.viewer-heading{top:6px;left:0;right:96px}
+.parts-toggle{top:6px;right:0}
+.tools{right:0;bottom:8px;flex-direction:row;gap:6px}
+.icon-button{width:36px;height:36px}
+.part-label{font-size:10px;padding:5px 7px}
+.finish-picker{position:absolute;left:0;bottom:8px;z-index:3;margin:0}
+.finish-label{display:none}
+.swatches{gap:0}
+.swatch{width:32px;height:32px;border-width:6px}
+.control-bar{height:auto;flex-direction:column;align-items:stretch;gap:9px;padding:9px 11px 10px;border-radius:15px}
+.modes{order:-1;width:100%;padding:3px;gap:0}
+.mode-button{flex:1 1 0;min-width:0;padding:9px 2px;font-size:11px;gap:0}
+.mode-button svg{display:none}
+.control-divider{display:none}
+.range-group{flex:none;width:100%;min-width:0}
+.range-meta{font-size:10px;gap:4px;margin-bottom:0}
+.range-meta .range-end{margin-right:10px}
+.explode-range{margin:8px 0 2px}
+.parts-open .parts-panel{left:0;right:0;bottom:0;width:auto;max-height:78dvh;padding:16px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-width:1px 0 0}
+.immersive-toolbar{top:12px;left:14px;right:14px;gap:8px}
+.immersive-heading strong{font-size:18px}
+.immersive-heading span{font-size:11px}
+.immersive-actions{width:100%;justify-content:space-between;gap:4px}
+.immersive-tool{position:relative;min-height:36px;padding:8px;font-size:11px;gap:5px}
+.immersive-tool svg{width:16px;height:16px}
+.immersive-tool.square,#immersive-overview,#immersive-labels,#immersive-rotate,#exit-immersive{width:38px;padding:8px}
+.immersive-tool span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.immersive-parts{bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100% - 24px);padding:5px;gap:2px}
+.immersive-part{position:relative;flex:none;justify-content:center;gap:0;width:44px;height:44px;padding:0}
+.immersive-part svg{width:21px;height:21px}
+.immersive-part span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.status-message{max-width:calc(100% - 30px);white-space:normal;text-align:center;bottom:8px;font-size:11px}
+}
+
+@media(max-height:620px) and (max-width:700px){
+.intro{padding:6px 0;gap:6px 10px}
+h1{font-size:clamp(16px,4.8vw,19px)}
+.mechanism-heading{padding-top:6px;padding-bottom:6px}
+.mechanism-action{min-height:50px}
+main{gap:6px}
+.control-bar{gap:6px;padding:7px 10px 8px}
+.mode-button{padding:7px 2px}
+.explode-range{margin:6px 0 1px}
+}
 @media(max-height:560px) and (min-width:701px){.intro{padding:0}h1{margin-bottom:8px}.mechanism-heading{margin-bottom:5px}.immersive-launch{margin-top:8px}.finish-picker{display:flex;align-items:center;gap:12px;margin-top:8px}.finish-label{margin:0}.swatch{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@keyframes spin{to{transform:rotate(360deg)}}
 
@@ -67,7 +134,7 @@ body.is-immersive #viewer{position:fixed;inset:0;width:100vw;height:100dvh;min-h
 @media(max-width:480px){.header-actions{gap:8px}.theme-label,.help-text{display:none}.theme-toggle{padding:7px 9px}.help-button{padding:8px 0 8px 4px}.help-button svg{width:20px;height:20px}}
 html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .3s ease,border-color .3s ease,color .3s ease!important}
 @media(prefers-reduced-motion:reduce){html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:none!important}}
-/* ===== Zona kotor ===== */
+/* ===== Dirt zones ===== */
 .zone-pin{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:11px;font-weight:700;padding:0;box-shadow:0 2px 8px #3b1d1633;color:#fff;transition:opacity .2s}
 .zone-pin.hit{background:#e2553f}.zone-pin.guess{background:#eab13a;color:#4a3300}
 .zone-pin[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:3px}
@@ -83,10 +150,10 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .zone-legend span{display:flex;align-items:center;gap:7px}.lg{width:10px;height:10px;border-radius:50%;display:inline-block}.lg-hit{background:#e2553f}.lg-guess{background:#eab13a}
 .detail-solves{margin:11px 0 0;padding:8px 10px;background:#fbf1ea;border:1px solid #efd9cb;border-radius:11px;font-size:12px;line-height:1.5;color:var(--ink);display:flex;flex-direction:column;gap:2px}
 .detail-solves b{font-size:9px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:#b4472f}
-@media(max-width:700px){.zone-legend{left:0;top:8px}.mode-button svg{display:none}.mode-button{padding:9px 8px}.range-group{min-width:44px}.modes{flex-shrink:0}}
+@media(max-width:700px){.zone-legend{left:0;top:8px}}
 @media(min-width:701px) and (max-height:820px){.dirt .part-subtitle{display:none}.dirt .part-row{padding-top:7px;padding-bottom:7px}}
 @media(min-width:701px) and (max-height:700px){.dirt .detail-material{display:none}.dirt .part-row{padding-top:4px;padding-bottom:4px}.dirt .detail-description{font-size:11.5px;line-height:1.45}.dirt .detail-solves{font-size:11px;padding:6px 9px}}
-/* ===== Mode gelap ===== */
+/* ===== Dark mode ===== */
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0e1114;--ink:#e6ebee;--muted:#8b969e;--line:#242b31;--accent:#8cbee5;--white:#151a1e}
 [data-theme="dark"] button:focus-visible,[data-theme="dark"] a:focus-visible,[data-theme="dark"] input:focus-visible,[data-theme="dark"] .label-toggle:has(input:focus-visible),[data-theme="dark"] .theme-toggle:has(input:focus-visible){outline-color:#5ba5de}
 [data-theme="dark"] h1 em{color:#9fb6c7}
@@ -145,7 +212,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 [data-theme="dark"] .parts-open .parts-panel{background:#13181c;border-color:#2c343b;box-shadow:0 15px 70px #000000a0}
 [data-theme="dark"] .parts-backdrop{background:#02050766}
   .play-action{background:#cfe2f1;border-color:#9abbd4;font-weight:600;margin-top:7px}.play-action:hover:enabled{background:#b9d5ea}.play-action[aria-pressed="true"]{background:#adcde6}
-@media(max-width:700px){#play-anim{grid-column:1 / 3}}
+
 [data-theme="dark"] .play-action{background:#24303a;border-color:#2d4e68;color:#e4ebf0}[data-theme="dark"] .play-action:hover:enabled{background:#2c3b47}[data-theme="dark"] .play-action[aria-pressed="true"]{background:#254964}
 .swatch{box-shadow:inset 0 0 0 1px #0000002b}
 .qr-dialog{width:min(380px,calc(100vw - 32px))}.qr-dialog p{margin:0 0 16px}
@@ -157,6 +224,19 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 [data-theme="dark"] .qr-copy{background:var(--accent);color:#151d23}
 [data-theme="dark"] .qr-frame{border-color:#ffffff24}
 @media(max-width:480px){.qr-link{flex-direction:column;align-items:stretch;gap:8px;padding:12px}.qr-link a{text-align:center}.qr-copy{padding:10px 13px}}
+@media(min-width:701px){.mech-toggle{display:none}}
+/* ===== Fonts: Google Sans Flex for headings and body text ===== */
+h1,h2,h3,.detail-title,.part-title,.mechanism-heading strong,.immersive-heading strong,.immersive-launch,.dialog h2,.panel-heading h2{font-family:var(--head)}
+h1{font-weight:500}h1 em{font-weight:400}
+/* ===== Language switch + intro without heading ===== */
+.lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;background:#f5f8fbe8;border:1px solid #d4dade;border-radius:30px;backdrop-filter:blur(6px)}
+.lang-switch button{border:0;background:none;font-size:11px;font-weight:500;letter-spacing:.02em;line-height:1.2;color:var(--muted);padding:5px 10px;min-width:32px;border-radius:30px;cursor:pointer;transition:background .2s,color .2s}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button[aria-pressed="true"]{background:var(--ink);color:#eff5f9;cursor:default}
+[data-theme="dark"] .lang-switch{background:#181e23e6;border-color:#2c343b}
+[data-theme="dark"] .lang-switch button[aria-pressed="true"]{background:var(--accent);color:#151d23}
+@media(max-width:480px){.lang-switch button{padding:5px 8px;min-width:28px}}
+@media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"full" "mech"}.immersive-launch{width:100%}}
 </style>
 </head>
 <body>
@@ -180,6 +260,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 6m0-6-5 6"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3m3-3v.01M14 20v.01M17 20h3v-3"/></symbol>
     <symbol id="i-fs" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
     <symbol id="i-fs-exit" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></symbol>
@@ -194,111 +275,122 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
   </svg>
   <header class="site-header">
     <div class="header-actions">
-      <label class="theme-toggle"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-label">Mode gelap</span><input type="checkbox" id="theme-toggle" aria-label="Mode gelap"><span class="switch-track" aria-hidden="true"></span></label>
-      <button type="button" class="help-button" id="qr-button" aria-label="Kode QR" aria-haspopup="dialog" title="Kode QR dan link"><svg aria-hidden="true"><use href="#i-qr"/></svg><span class="help-text">Kode QR</span></button>
-      <button type="button" class="help-button" id="fs-button" aria-label="Layar penuh" aria-pressed="false" title="Layar penuh (F)"><svg aria-hidden="true"><use href="#i-fs"/></svg><span class="help-text" id="fs-label">Layar penuh</span></button>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attrs="aria-label:language"><button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-lang="id" lang="id" aria-pressed="false" title="Bahasa Indonesia">ID</button></div>
+      <label class="theme-toggle"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-label" data-i18n="darkMode">Dark mode</span><input type="checkbox" id="theme-toggle" aria-label="Dark mode" data-i18n-attrs="aria-label:darkMode"><span class="switch-track" aria-hidden="true"></span></label>
+      <button type="button" class="help-button" id="qr-button" aria-label="QR code" aria-haspopup="dialog" title="QR code and link" data-i18n-attrs="aria-label:qrCode,title:qrTitle"><svg aria-hidden="true"><use href="#i-qr"/></svg><span class="help-text" data-i18n="qrCode">QR code</span></button>
+      <button type="button" class="help-button" id="fs-button" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen (F)"><svg aria-hidden="true"><use href="#i-fs"/></svg><span class="help-text" id="fs-label">Fullscreen</span></button>
     </div>
   </header>
   <main>
-    <section class="workspace" aria-label="Eksplorasi anatomi tumbler">
+    <section class="workspace" aria-label="Tumbler anatomy explorer" data-i18n-attrs="aria-label:workspaceAria">
       <div class="intro">
-        <h1><span>Mudah dibersihkan</span><em>Mudah digunakan</em></h1>
-        <p class="intro-copy">Geser kunci, lalu angkat tutup secara manual. Bahu dapat dilepas dari badan agar bagian dalam mudah dibersihkan.</p>
-        <section class="mechanism-panel" id="mechanism-panel" aria-label="Simulasi pengunci manual" data-locked="true" data-lid="closed">
-          <div class="mechanism-heading"><strong>Pengunci manual</strong><span id="mechanism-status" role="status">Terkunci</span></div>
-          <button type="button" class="mechanism-action" id="slide-lock" aria-pressed="false" aria-controls="viewer" disabled><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="slide-lock-label">Geser kunci ke atas</span></button>
-          <button type="button" class="mechanism-action" id="lift-lid" aria-expanded="false" aria-controls="viewer" disabled><svg aria-hidden="true"><use href="#i-lift"/></svg><span id="lift-lid-label">Angkat tutup</span></button>
-          <button type="button" class="mechanism-action play-action" id="play-anim" aria-pressed="false" aria-controls="viewer" title="Putar animasi membuka tumbler" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span id="play-anim-label">Putar animasi</span></button>
-          <p id="mechanism-note">Geser kunci, lalu angkat tutup secara terpisah.</p>
+        <p class="intro-copy" data-i18n="introCopy">Slide the lock, then lift the lid by hand. The shoulder unscrews from the body so the inside is easy to clean.</p>
+        <section class="mechanism-panel" id="mechanism-panel" aria-label="Manual lock simulation" data-i18n-attrs="aria-label:mechAria" data-locked="true" data-lid="closed">
+          <div class="mechanism-heading"><strong data-i18n="mechHead">Manual lock</strong><span id="mechanism-status" role="status">Locked</span><button type="button" class="mech-toggle" id="mechanism-toggle" aria-expanded="false" aria-controls="mechanism-body" aria-label="Show lock controls"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+          <div class="mechanism-body" id="mechanism-body">
+          <button type="button" class="mechanism-action" id="slide-lock" aria-pressed="false" aria-controls="viewer" disabled><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="slide-lock-label">Slide lock up</span></button>
+          <button type="button" class="mechanism-action" id="lift-lid" aria-expanded="false" aria-controls="viewer" disabled><svg aria-hidden="true"><use href="#i-lift"/></svg><span id="lift-lid-label">Lift lid</span></button>
+          <button type="button" class="mechanism-action play-action" id="play-anim" aria-pressed="false" aria-controls="viewer" title="Play the tumbler opening animation" data-i18n-attrs="title:playTitle" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span id="play-anim-label">Play animation</span></button>
+          </div>
         </section>
-        <button type="button" class="immersive-launch" id="enter-immersive" aria-expanded="false" aria-controls="viewer" disabled><svg aria-hidden="true"><use href="#i-expand"/></svg>Full interaksi</button>
-        <div class="finish-picker" role="group" aria-label="Warna tumbler">
-          <div class="finish-label">Pilihan warna <span id="finish-name">Biru</span></div>
+        <button type="button" class="immersive-launch" id="enter-immersive" aria-expanded="false" aria-controls="viewer" data-i18n="fullInteraction" disabled><svg aria-hidden="true"><use href="#i-expand"/></svg>Full interaction</button>
+        <div class="finish-picker" role="group" aria-label="Tumbler color" data-i18n-attrs="aria-label:tumblerColor">
+          <div class="finish-label"><span data-i18n="color">Color</span> <span id="finish-name">Blue</span></div>
           <div class="swatches">
-            <button type="button" class="swatch" style="--swatch:#0090ff" data-palette="biru" aria-label="Warna biru" aria-pressed="true"></button>
-            <button type="button" class="swatch" style="--swatch:#355c4c" data-palette="hijau" aria-label="Warna hijau" aria-pressed="false"></button>
-            <button type="button" class="swatch" style="--swatch:#e0cba6" data-palette="beige" aria-label="Warna beige" aria-pressed="false"></button>
+            <button type="button" class="swatch" style="--swatch:#0090ff" data-palette="blue" aria-label="Blue" data-i18n-attrs="aria-label:colorA_blue" aria-pressed="true"></button>
+            <button type="button" class="swatch" style="--swatch:#355c4c" data-palette="green" aria-label="Green" data-i18n-attrs="aria-label:colorA_green" aria-pressed="false"></button>
+            <button type="button" class="swatch" style="--swatch:#e0cba6" data-palette="beige" aria-label="Beige" data-i18n-attrs="aria-label:colorA_beige" aria-pressed="false"></button>
           </div>
         </div>
       </div>
-      <div class="viewer" id="viewer" tabindex="0" role="region" aria-label="Tumbler 3D interaktif. Gunakan tombol panah untuk memutar, plus dan minus untuk zoom.">
-        <div class="viewer-heading"><label class="label-toggle"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Label bagian</span><input type="checkbox" id="labels-toggle" aria-label="Tampilkan label bagian" aria-controls="labels" checked disabled><span class="switch-track" aria-hidden="true"></span></label><span class="live" id="view-status">Mode utuh</span></div>
+      <div class="viewer" id="viewer" tabindex="0" role="region" aria-label="Interactive 3D tumbler. Use the arrow keys to rotate, plus and minus to zoom." data-i18n-attrs="aria-label:viewerAria">
+        <div class="viewer-heading"><label class="label-toggle"><svg aria-hidden="true"><use href="#i-tag"/></svg><span data-i18n="partLabels">Part labels</span><input type="checkbox" id="labels-toggle" aria-label="Show part labels" data-i18n-attrs="aria-label:showPartLabels" aria-controls="labels" checked disabled><span class="switch-track" aria-hidden="true"></span></label><span class="live" id="view-status">Whole mode</span></div>
         <div class="immersive-toolbar" id="immersive-toolbar" hidden>
-          <div class="immersive-heading"><strong id="immersive-name">Semua bagian</strong><span id="immersive-caption">Pilih bagian</span></div>
+          <div class="immersive-heading"><strong id="immersive-name">All parts</strong><span id="immersive-caption">Select a part</span></div>
           <div class="immersive-actions">
-            <button type="button" id="immersive-overview" aria-label="Semua bagian" class="immersive-tool" aria-pressed="true"><svg aria-hidden="true"><use href="#i-layers"/></svg><span>Semua bagian</span></button>
-            <button type="button" id="immersive-labels" aria-label="Label bagian" class="immersive-tool" aria-pressed="true"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Label</span></button>
-            <button type="button" id="immersive-rotate" class="immersive-tool" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rotate"/></svg><span id="immersive-rotate-label">Putar otomatis</span></button>
-            <button type="button" id="immersive-zoom-in" class="immersive-tool square" aria-label="Perbesar bagian"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-            <button type="button" id="immersive-zoom-out" class="immersive-tool square" aria-label="Perkecil bagian"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
-            <button type="button" id="immersive-fs" class="immersive-tool square" aria-label="Layar penuh" aria-pressed="false" title="Layar penuh (F)"><svg aria-hidden="true"><use href="#i-fs"/></svg></button>
-            <button type="button" id="exit-immersive" aria-label="Keluar Full interaksi" class="immersive-tool exit"><svg aria-hidden="true"><use href="#i-close"/></svg><span>Keluar</span></button>
+            <button type="button" id="immersive-overview" aria-label="All parts" data-i18n-attrs="aria-label:allParts" class="immersive-tool" aria-pressed="true"><svg aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="allParts">All parts</span></button>
+            <button type="button" id="immersive-labels" aria-label="Part labels" data-i18n-attrs="aria-label:partLabels" class="immersive-tool" aria-pressed="true"><svg aria-hidden="true"><use href="#i-tag"/></svg><span data-i18n="labelsShort">Labels</span></button>
+            <button type="button" id="immersive-play" class="immersive-tool" aria-pressed="false" title="Play the tumbler opening animation" data-i18n-attrs="title:playTitle"><svg aria-hidden="true"><use href="#i-play"/></svg><span id="immersive-play-label">Play animation</span></button>
+            <button type="button" id="immersive-rotate" class="immersive-tool" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rotate"/></svg><span id="immersive-rotate-label">Auto rotate</span></button>
+            <button type="button" id="immersive-zoom-in" class="immersive-tool square" aria-label="Zoom in" data-i18n-attrs="aria-label:zoomIn"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button type="button" id="immersive-zoom-out" class="immersive-tool square" aria-label="Zoom out" data-i18n-attrs="aria-label:zoomOut"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <button type="button" id="immersive-fs" class="immersive-tool square" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen (F)"><svg aria-hidden="true"><use href="#i-fs"/></svg></button>
+            <button type="button" id="exit-immersive" aria-label="Exit Full interaction" data-i18n-attrs="aria-label:exitFull" class="immersive-tool exit"><svg aria-hidden="true"><use href="#i-close"/></svg><span data-i18n="exit">Exit</span></button>
           </div>
         </div>
-        <nav class="immersive-parts" id="immersive-parts" aria-label="Pilih bagian, bisa lebih dari satu" hidden></nav>
-        <button type="button" class="parts-toggle" id="parts-toggle" aria-expanded="false" aria-controls="parts-panel"><svg aria-hidden="true"><use href="#i-layers"/></svg>Bagian</button>
+        <nav class="immersive-parts" id="immersive-parts" aria-label="Choose parts (more than one allowed)" data-i18n-attrs="aria-label:immNav" hidden></nav>
+        <button type="button" class="parts-toggle" id="parts-toggle" aria-expanded="false" aria-controls="parts-panel" data-i18n="partsBtn"><svg aria-hidden="true"><use href="#i-layers"/></svg>Parts</button>
         <div class="viewer-grid" aria-hidden="true"></div>
-        <div class="loading" id="loading" role="status"><div class="loader-ring" id="loader-ring" aria-hidden="true"></div><div class="loading-text" id="loading-text">Menyiapkan ruang eksplorasi 3D…</div><button type="button" class="retry" id="retry" hidden>Coba lagi</button></div>
+        <div class="loading" id="loading" role="status"><div class="loader-ring" id="loader-ring" aria-hidden="true"></div><div class="loading-text" id="loading-text">Preparing the 3D explorer…</div><button type="button" class="retry" id="retry" hidden data-i18n="retry">Try again</button></div>
         <div id="labels"></div>
         <svg class="zone-lines" id="zone-lines" aria-hidden="true" hidden></svg>
         <div id="zone-pins" hidden></div>
-        <div class="zone-legend" id="zone-legend" hidden><span><i class="lg lg-hit"></i>Ada di wawancara</span><span><i class="lg lg-guess"></i>Dugaan dari bentuk</span></div>
-        <div class="tools" role="group" aria-label="Kontrol tampilan 3D">
-          <button type="button" class="icon-button" id="reset-button" title="Atur ulang sudut pandang (R)" aria-label="Atur ulang sudut pandang" disabled><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
-          <button type="button" class="icon-button" id="rotate-button" title="Putar otomatis" aria-label="Putar otomatis" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-rotate"/></svg></button>
-          <button type="button" class="icon-button" id="sound-button" title="Suara klik: nyala" aria-label="Suara klik saat kunci digeser" aria-pressed="true" disabled><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <div class="zone-legend" id="zone-legend" hidden><span data-i18n="legendHit"><i class="lg lg-hit"></i>Found in interviews</span><span data-i18n="legendGuess"><i class="lg lg-guess"></i>Inferred from shape</span></div>
+        <div class="tools" role="group" aria-label="3D view controls" data-i18n-attrs="aria-label:tools3d">
+          <button type="button" class="icon-button" id="reset-button" title="Reset view (R)" aria-label="Reset view" data-i18n-attrs="title:resetViewF,aria-label:resetView" disabled><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+          <button type="button" class="icon-button" id="rotate-button" title="Auto rotate" aria-label="Auto rotate" data-i18n-attrs="title:autoRotate,aria-label:autoRotate" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-rotate"/></svg></button>
+          <button type="button" class="icon-button" id="sound-button" title="Click sound: on" aria-label="Click sound when the lock slides" data-i18n-attrs="aria-label:soundAria" aria-pressed="true" disabled><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
         </div>
         <div class="status-message" id="toast" role="status"></div>
       </div>
-      <aside class="parts-panel" id="parts-panel" aria-label="Komponen tumbler" aria-labelledby="parts-title">
-        <div class="panel-heading"><h2 id="parts-title">Kenali bagiannya</h2><button type="button" class="icon-button" id="close-parts" aria-label="Tutup daftar bagian"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <aside class="parts-panel" id="parts-panel" aria-label="Tumbler components" data-i18n-attrs="aria-label:panelAria" aria-labelledby="parts-title">
+        <div class="panel-heading"><h2 id="parts-title">Meet the parts</h2><button type="button" class="icon-button" id="close-parts" aria-label="Close parts list" data-i18n-attrs="aria-label:closeParts"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
         <div class="parts-list" id="parts-list"></div>
         <div class="parts-list" id="zones-list" hidden></div>
         <div class="part-detail" id="part-detail" aria-live="polite" aria-atomic="true">
           <span class="detail-material" id="detail-material" hidden></span>
-          <h3 class="detail-title" id="detail-title">Pengunci geser</h3>
+          <h3 class="detail-title" id="detail-title">Slide lock</h3>
           <p class="detail-description" id="detail-description" hidden></p>
-          <p class="detail-solves" id="detail-ev-box" hidden><b>Bukti</b><span id="detail-ev"></span></p>
+          <p class="detail-solves" id="detail-ev-box" hidden><b data-i18n="evidence">Evidence</b><span id="detail-ev"></span></p>
         </div>
       </aside>
     </section>
-    <section class="control-bar" aria-label="Kontrol bongkar pasang">
+    <section class="control-bar" aria-label="Assembly controls" data-i18n-attrs="aria-label:assemblyAria">
       <div class="range-group">
-        <div class="range-meta"><label for="explode-range">Terpasang</label><span class="range-end">Terurai</span><output id="explode-value" for="explode-range">0%</output></div>
-        <input type="range" class="explode-range" id="explode-range" min="0" max="100" value="0" aria-label="Tingkat pemisahan komponen" aria-valuetext="0 persen terurai" disabled>
+        <div class="range-meta"><label for="explode-range" data-i18n="assembled">Assembled</label><span class="range-end" data-i18n="exploded">Exploded</span><output id="explode-value" for="explode-range">0%</output></div>
+        <input type="range" class="explode-range" id="explode-range" min="0" max="100" value="0" aria-label="Component separation level" data-i18n-attrs="aria-label:sepAria" aria-valuetext="0 percent exploded" disabled>
       </div>
       <div class="control-divider" aria-hidden="true"></div>
-      <div class="modes" role="group" aria-label="Mode eksplorasi">
-        <button type="button" class="mode-button" data-mode="whole" aria-pressed="true" disabled><svg aria-hidden="true"><use href="#i-cup"/></svg>Utuh</button>
-        <button type="button" class="mode-button" data-mode="explode" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-layers"/></svg>Bedah</button>
-        <button type="button" class="mode-button" data-mode="cut" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-cut"/></svg>Potongan</button>
-        <button type="button" class="mode-button" data-mode="dirt" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-spot"/></svg>Zona kotor</button>
+      <div class="modes" role="group" aria-label="Exploration mode" data-i18n-attrs="aria-label:explorationMode">
+        <button type="button" class="mode-button" data-mode="whole" data-i18n="mWhole" aria-pressed="true" disabled><svg aria-hidden="true"><use href="#i-cup"/></svg>Whole</button>
+        <button type="button" class="mode-button" data-mode="explode" data-i18n="mExploded" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-layers"/></svg>Exploded</button>
+        <button type="button" class="mode-button" data-mode="cut" data-i18n="mCutaway" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-cut"/></svg>Cutaway</button>
+        <button type="button" class="mode-button" data-mode="dirt" data-i18n="mDirt" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-spot"/></svg>Dirt zones</button>
       </div>
     </section>
   </main>
   <div class="parts-backdrop" id="parts-backdrop" aria-hidden="true" hidden></div>
   <dialog class="dialog qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
-    <div class="dialog-head"><h2 id="qr-title">Scan kode QR</h2><button type="button" class="icon-button" id="close-qr" aria-label="Tutup"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
-    <p>Arahkan kamera HP ke kode ini, atau buka link di bawah.</p>
-    <div class="qr-frame"><img src="data:image/png;base64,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" width="560" height="560" alt="Kode QR menuju https://bit.ly/tumblerkelompoksatu"></div>
-    <div class="qr-link"><a href="https://bit.ly/tumblerkelompoksatu" target="_blank" rel="noopener">https://bit.ly/tumblerkelompoksatu</a><button type="button" class="qr-copy" id="qr-copy">Salin</button></div>
+    <div class="dialog-head"><h2 id="qr-title" data-i18n="qrHeading">Scan the QR code</h2><button type="button" class="icon-button" id="close-qr" aria-label="Close" data-i18n-attrs="aria-label:close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p data-i18n="qrHelp">Point your phone camera at this code, or open the link below.</p>
+    <div class="qr-frame"><img src="data:image/png;base64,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" width="560" height="560" alt="QR code linking to https://bit.ly/tumblerkelompoksatu" data-i18n-attrs="alt:qrAlt"></div>
+    <div class="qr-link"><a href="https://bit.ly/tumblerkelompoksatu" target="_blank" rel="noopener">https://bit.ly/tumblerkelompoksatu</a><button type="button" class="qr-copy" id="qr-copy">Copy</button></div>
   </dialog>
-  <noscript><p class="noscript">Aktifkan JavaScript untuk menjelajahi model tumbler 3D.</p></noscript>
+  <noscript><p class="noscript">Enable JavaScript to explore the 3D tumbler model.</p></noscript>
   <script type="module">
     // All geometry, textures and interactions live in this file. Only Three.js and the Google Sans Flex font are loaded externally.
     const $ = (s) => document.querySelector(s);
     const $$ = (s) => [...document.querySelectorAll(s)];
     const viewer = $('#viewer');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const state={target:0,amount:0,cut:false,dirt:false,zone:'z-sip',selected:'lock',labels:true,rotate:false,color:'#0090ff',palette:'biru',theta:.48,phi:1.23,zoom:1,unlocked:false,lidOpen:false,slide:0,slideV:0,staged:false,play:null,legacyEnd:false,lockD:0,lidAngle:0,immersive:false,focusParts:[]};
+    const state={target:0,amount:0,cut:false,dirt:false,zone:'z-sip',selected:'lock',labels:true,rotate:false,color:'#0090ff',palette:'blue',theta:.48,phi:1.23,zoom:1,unlocked:false,lidOpen:false,slide:0,slideV:0,staged:false,play:null,legacyEnd:false,lockD:0,lidAngle:0,immersive:false,focusParts:[]};
+    // ===== Language: English (default) and Indonesian =====
+    const LANGS=['en','id'];
+    let lang='en';
+    try{const saved=localStorage.getItem('tumbler-lang');if(LANGS.includes(saved))lang=saved}catch(_){}
+    const TXT={en:{"title":"3D Tumbler","metaDesc":"3D tumbler prototype with a slide-up box lock and a hinged lid that opens by hand in two steps.","darkMode":"Dark mode","qrCode":"QR code","qrTitle":"QR code and link","language":"Language","workspaceAria":"Tumbler anatomy explorer","introCopy":"Slide the lock, then lift the lid by hand. The shoulder unscrews from the body so the inside is easy to clean.","mechAria":"Manual lock simulation","mechHead":"Manual lock","showLock":"Show lock controls","hideLock":"Hide lock controls","slideUp":"Slide lock up","slideDown":"Slide lock down","lift":"Lift lid","lower":"Lower lid","playTitle":"Play the tumbler opening animation","play":"Play animation","pause":"Pause animation","resume":"Resume animation","reverse":"Reverse animation","fullInteraction":"Full interaction","exitFull":"Exit Full interaction","exit":"Exit","tumblerColor":"Tumbler color","color":"Color","color_blue":"Blue","color_green":"Green","color_beige":"Beige","colorA_blue":"Blue","colorA_green":"Green","colorA_beige":"Beige","viewerAria":"Interactive 3D tumbler. Use the arrow keys to rotate, plus and minus to zoom.","partLabels":"Part labels","showPartLabels":"Show part labels","allParts":"All parts","labelsShort":"Labels","autoRotate":"Auto rotate","pauseRotation":"Pause rotation","zoomIn":"Zoom in","zoomOut":"Zoom out","immNav":"Choose parts (more than one allowed)","partsBtn":"Parts","loading":"Preparing the 3D explorer…","retry":"Try again","legendHit":"Found in interviews","legendGuess":"Inferred from shape","tools3d":"3D view controls","resetView":"Reset view","resetViewF":"Reset view (R)","soundOn":"Click sound: on","soundOff":"Click sound: off","soundAria":"Click sound when the lock slides","panelAria":"Tumbler components","meet":"Meet the parts","dirtTitle":"Dirt-prone zones","closeParts":"Close parts list","evidence":"Evidence","assemblyAria":"Assembly controls","assembled":"Assembled","exploded":"Exploded","sepAria":"Component separation level","pct":"{n} percent exploded","explorationMode":"Exploration mode","mWhole":"Whole","mExploded":"Exploded","mCutaway":"Cutaway","mDirt":"Dirt zones","qrHeading":"Scan the QR code","close":"Close","qrHelp":"Point your phone camera at this code, or open the link below.","qrAlt":"QR code linking to https://bit.ly/tumblerkelompoksatu","copy":"Copy","copied":"Copied","copyManual":"Copy manually","stDirt":"Dirt zones mode","stExploded":"Exploded mode","stLidOpen":"Lid open","stReady":"Ready to lift","stLocked":"Locked","vCut":"Cutaway mode","vWhole":"Whole mode","fullscreen":"Fullscreen","exitFullscreen":"Exit fullscreen","tSlideFirst":"Slide the lock up first","tLowerFirst":"Lower the lid before locking","tUnlocked":"Lock released. The lid is still closed.","tLocked":"Lid locked","tFsFail":"Fullscreen is not available here","tCut":"See inside the head and neck","tDirt":"Red: found in interviews. Yellow: inferred from shape","tRotOn":"Auto rotate on","tRotOff":"Auto rotate paused","tReset":"View reset","tPlay":"Playing the tumbler opening animation","errThree":"Three.js failed to load. Check your internet connection, then try again.","errTimeout":"Load timed out","errNo3d":"This browser cannot run 3D yet. Try the latest Chrome or Edge and enable graphics acceleration.","errCtx":"The 3D view stopped. Reload to continue.","immSelectMore":"Select one or more parts","immAddMore":"Tap another part to add it","immCount":"{n} parts selected","view":"View {name}","zoneAria":"Zone {i}: {name}","steps":["1. Slide the lock","2. Open the lid","3. Close the lid again","4. Twist off the head","5. Pull out the pad","6. Twist off the neck"],"P":{"lid":{"name":"Hinged lid","short":"Hinged lid","subtitle":"Lifted by hand.","material":"Flip-top, manual motion","description":"The cover swings back on a hinge. Sliding the lock does not lift the lid; the user still needs to lift it by hand."},"lock":{"name":"Slide lock","short":"Slide lock","subtitle":"Slide the box up first.","material":"","description":""},"head":{"name":"Cap head","short":"Cap head","subtitle":"Small drinking hole inside.","material":"Threaded joint, small drinking opening","description":"The head is rounded and flares out from the neck. It is fixed with threads that lock onto the neck, and can be twisted off to reach the inside. On the front there is a lock housing with a groove and rails, and inside it sit a swinging hook and a retaining wedge."},"stopper":{"name":"Sealing pad","short":"Sealing pad","subtitle":"Seals the opening when closed.","material":"Elongated pad, removable","description":"An elongated pad sits under the hinged lid. Its tip follows the drinking hole and the air vent. The pad moves with the lid, and is shown separately in the exploded view."},"neck":{"name":"Shoulder and neck","short":"Shoulder & neck","subtitle":"Twists off the body.","material":"Removable thread, cleaning access","description":"The shoulder and neck can be twisted off the cylindrical body. Once removed, the large body opening gives direct access to clean the walls and the bottom of the bottle."},"body":{"name":"Cylinder body","short":"Cylinder body","subtitle":"Tall with fairly straight sides.","material":"Wide opening, easy to reach","description":"The cylinder body has a wide opening below the removable shoulder. The rounded walls and base are easy to reach through that opening when cleaning."}},"Z":{"z-sip":{"partName":"Cap head","name":"Drinking hole","why":"A small hole that drinks pass through every time you sip. The inside is hidden and hard to scrub.","ev":"Similar to the straw problem (N8, N21, N26) and no brush (N5, N9, N13, N17, N26)."},"z-stopper":{"partName":"Sealing pad","name":"Sealing pad","why":"The rubber pad sits under the lid and touches leftover drink every time the lid closes. It stays damp, is rarely seen, and molds easily.","ev":"Moldy rubber (N27)."},"z-thread":{"partName":"Cap head","name":"Head to neck thread","why":"The thread forms a spiral groove that traps water. If the head is not removed and rinsed, leftover drink dries between the threads.","ev":"Not in the interviews yet. Needs to be checked through testing."},"z-hinge":{"partName":"Cap head","name":"Rear hinge","why":"The hinge has small gaps between its three rotating parts. Water and dirt can get into those gaps without being visible from outside.","ev":"Not in the interviews yet. Needs to be checked through testing."},"z-bottom":{"partName":"Cylinder body","name":"Inner bottom corner","why":"The base is rounded and its lower corner is the farthest point from the reach of hands and sponges, even though the shoulder can be removed.","ev":"No brush (N5, N9, N13, N17, N26)."}}},id:{"title":"Tumbler 3D","metaDesc":"Prototype tumbler 3D dengan pengunci kotak geser ke atas dan tutup engsel yang dibuka manual dalam dua langkah.","darkMode":"Mode gelap","qrCode":"Kode QR","qrTitle":"Kode QR dan link","language":"Bahasa","workspaceAria":"Eksplorasi anatomi tumbler","introCopy":"Geser kunci, lalu angkat tutup secara manual. Bahu dapat dilepas dari badan agar bagian dalam mudah dibersihkan.","mechAria":"Simulasi pengunci manual","mechHead":"Pengunci manual","showLock":"Tampilkan kontrol pengunci","hideLock":"Sembunyikan kontrol pengunci","slideUp":"Geser kunci ke atas","slideDown":"Geser kunci ke bawah","lift":"Angkat tutup","lower":"Turunkan tutup","playTitle":"Putar animasi membuka tumbler","play":"Putar animasi","pause":"Jeda animasi","resume":"Lanjutkan animasi","reverse":"Putar balik animasi","fullInteraction":"Full interaksi","exitFull":"Keluar Full interaksi","exit":"Keluar","tumblerColor":"Warna tumbler","color":"Pilihan warna","color_blue":"Biru","color_green":"Hijau","color_beige":"Beige","colorA_blue":"Warna biru","colorA_green":"Warna hijau","colorA_beige":"Warna beige","viewerAria":"Tumbler 3D interaktif. Gunakan tombol panah untuk memutar, plus dan minus untuk zoom.","partLabels":"Label bagian","showPartLabels":"Tampilkan label bagian","allParts":"Semua bagian","labelsShort":"Label","autoRotate":"Putar otomatis","pauseRotation":"Jeda putaran","zoomIn":"Perbesar bagian","zoomOut":"Perkecil bagian","immNav":"Pilih bagian, bisa lebih dari satu","partsBtn":"Bagian","loading":"Menyiapkan ruang eksplorasi 3D…","retry":"Coba lagi","legendHit":"Ada di wawancara","legendGuess":"Dugaan dari bentuk","tools3d":"Kontrol tampilan 3D","resetView":"Atur ulang sudut pandang","resetViewF":"Atur ulang sudut pandang (R)","soundOn":"Suara klik: nyala","soundOff":"Suara klik: mati","soundAria":"Suara klik saat kunci digeser","panelAria":"Komponen tumbler","meet":"Kenali bagiannya","dirtTitle":"Zona rawan kotor","closeParts":"Tutup daftar bagian","evidence":"Bukti","assemblyAria":"Kontrol bongkar pasang","assembled":"Terpasang","exploded":"Terurai","sepAria":"Tingkat pemisahan komponen","pct":"{n} persen terurai","explorationMode":"Mode eksplorasi","mWhole":"Utuh","mExploded":"Bedah","mCutaway":"Potongan","mDirt":"Zona kotor","qrHeading":"Scan kode QR","close":"Tutup","qrHelp":"Arahkan kamera HP ke kode ini, atau buka link di bawah.","qrAlt":"Kode QR menuju https://bit.ly/tumblerkelompoksatu","copy":"Salin","copied":"Tersalin","copyManual":"Salin manual","stDirt":"Mode zona kotor","stExploded":"Mode bedah","stLidOpen":"Tutup terbuka","stReady":"Siap diangkat","stLocked":"Terkunci","vCut":"Mode potongan","vWhole":"Mode utuh","fullscreen":"Layar penuh","exitFullscreen":"Keluar layar penuh","tSlideFirst":"Geser kunci ke atas terlebih dahulu","tLowerFirst":"Turunkan tutup sebelum mengunci","tUnlocked":"Kunci lepas. Tutup masih tertutup.","tLocked":"Tutup terkunci","tFsFail":"Layar penuh tidak bisa dibuka di sini","tCut":"Lihat bagian dalam kepala dan leher","tDirt":"Merah: ada di wawancara. Kuning: dugaan dari bentuk","tRotOn":"Putar otomatis aktif","tRotOff":"Putar otomatis dijeda","tReset":"Sudut pandang diatur ulang","tPlay":"Memutar animasi membuka tumbler","errThree":"Library Three.js gagal dimuat. Periksa koneksi internet, lalu coba lagi.","errTimeout":"Waktu pemuatan habis","errNo3d":"Browser belum dapat menjalankan 3D. Coba Chrome atau Edge terbaru dan aktifkan akselerasi grafis.","errCtx":"Tampilan 3D terhenti. Muat ulang untuk melanjutkan.","immSelectMore":"Pilih satu atau lebih bagian","immAddMore":"Ketuk bagian lain untuk menambah","immCount":"{n} bagian dipilih","view":"Lihat {name}","zoneAria":"Zona {i}: {name}","steps":["1. Geser kunci","2. Buka tutup","3. Tutup kembali","4. Putar lepas kepala","5. Tarik bantalan","6. Putar lepas leher"],"P":{"lid":{"name":"Tutup berengsel","short":"Tutup engsel","subtitle":"Diangkat dengan tangan.","material":"Flip-top, gerakan manual","description":"Penutup berputar ke belakang pada engsel. Menggeser kunci tidak mengangkat tutup; pengguna tetap perlu mengangkatnya dengan tangan."},"lock":{"name":"Pengunci geser","short":"Kunci geser","subtitle":"Geser kotak ke atas dahulu.","material":"","description":""},"head":{"name":"Kepala tutup","short":"Kepala tutup","subtitle":"Lubang minum kecil di dalam.","material":"Sambungan ulir, bukaan minum kecil","description":"Kepala membulat dan melebar dari leher. Kepala dipasang dengan ulir yang saling mengikat pada leher, dan bisa diputar lepas untuk mengakses bagian dalam. Di sisi depan ada rumah kunci dengan alur dan rel, dan di dalamnya ada kait berayun serta baji penahan."},"stopper":{"name":"Bantalan penutup","short":"Bantalan tutup","subtitle":"Menutup bukaan saat dirapatkan.","material":"Bantalan memanjang, bisa dilepas","description":"Bantalan memanjang berada di bawah tutup engsel. Ujungnya mengikuti lubang minum dan bukaan udara. Bantalan bergerak bersama tutup, dan ditampilkan terpisah saat dibedah."},"neck":{"name":"Bahu dan leher","short":"Bahu & leher","subtitle":"Bisa diputar lepas dari badan.","material":"Ulir lepas-pasang, akses pembersihan","description":"Bahu dan leher dapat diputar lepas dari badan silinder. Setelah dilepas, bukaan badan yang besar memberi akses langsung untuk membersihkan dinding dan dasar botol."},"body":{"name":"Badan silinder","short":"Badan silinder","subtitle":"Tinggi dengan sisi relatif lurus.","material":"Bukaan besar, mudah dijangkau","description":"Badan silinder memiliki bukaan lebar di bawah bahu yang bisa dilepas. Dinding dan dasar membulat mudah dijangkau dari bukaan tersebut saat dibersihkan."}},"Z":{"z-sip":{"partName":"Kepala tutup","name":"Lubang minum","why":"Lubang kecil yang dilewati minuman setiap kali diminum. Bagian dalamnya tidak kelihatan dan sulit disikat.","ev":"Mirip masalah sedotan (N8, N21, N26) dan tidak punya sikat (N5, N9, N13, N17, N26)."},"z-stopper":{"partName":"Bantalan tutup","name":"Bantalan penutup","why":"Bantalan karet menempel di bawah tutup dan menyentuh sisa minuman setiap kali tutup menutup. Lembap, jarang terlihat, dan mudah berjamur.","ev":"Karet berjamur (N27)."},"z-thread":{"partName":"Kepala tutup","name":"Ulir kepala ke leher","why":"Ulir membentuk alur spiral yang menahan air. Kalau kepala tidak dilepas dan dibilas, sisa minuman mengering di sela ulir.","ev":"Belum ada di wawancara. Perlu dicek lewat tes."},"z-hinge":{"partName":"Kepala tutup","name":"Engsel belakang","why":"Engsel punya celah kecil di antara tiga bagian putarnya. Air dan kotoran bisa masuk ke celah itu tanpa terlihat dari luar.","ev":"Belum ada di wawancara. Perlu dicek lewat tes."},"z-bottom":{"partName":"Badan silinder","name":"Sudut dasar dalam","why":"Dasar membulat dan sudut bawahnya paling jauh dari jangkauan tangan dan spons, walaupun bahu sudah bisa dilepas.","ev":"Tidak punya sikat (N5, N9, N13, N17, N26)."}}}};
+    const tx=(k,v)=>{let s=TXT[lang][k];if(s===undefined)s=TXT.en[k];if(v&&typeof s==='string')for(const n in v)s=s.split('{'+n+'}').join(v[n]);return s};
+    const zoneSub=z=>`${z.partName}, ${tx(z.evidence?'legendHit':'legendGuess').toLowerCase()}`;
+    const bindText=(arr,table,fields)=>arr.forEach(o=>fields.forEach(f=>Object.defineProperty(o,f,{get:()=>tx(table)[o.id][f],enumerable:true})));
     const parts=[
-      {id:'lid',name:'Tutup berengsel',short:'Tutup engsel',subtitle:'Diangkat dengan tangan.',icon:'p-lid',material:'Flip-top · gerakan manual',description:'Penutup berputar ke belakang pada engsel. Menggeser kunci tidak mengangkat tutup; pengguna tetap perlu mengangkatnya dengan tangan.',rest:[0,1.99,-.72],offset:[0,2.72,0],label:[-.89,.14,.72]},
-      {id:'lock',name:'Pengunci geser',short:'Kunci geser',subtitle:'Geser kotak ke atas dahulu.',icon:'p-lock',material:'',description:'',rest:[0,1.77,.88],offset:[.9,2.05,.55],label:[1.10,-.05,.03]},
-      {id:'head',name:'Kepala tutup',short:'Kepala tutup',subtitle:'Lubang minum kecil di dalam.',icon:'p-ring',material:'Sambungan ulir · bukaan minum kecil',description:'Kepala membulat dan melebar dari leher. Kepala dipasang dengan ulir yang saling mengikat pada leher, dan bisa diputar lepas untuk mengakses bagian dalam. Di sisi depan ada rumah kunci dengan alur dan rel, dan di dalamnya ada kait berayun serta baji penahan.',rest:[0,1.55,0],offset:[0,2.0,0],label:[-.91,.16,0]},
-      {id:'stopper',name:'Bantalan penutup',short:'Bantalan tutup',subtitle:'Menutup bukaan saat dirapatkan.',icon:'p-pad',material:'Bantalan memanjang · bisa dilepas',description:'Bantalan memanjang berada di bawah tutup engsel. Ujungnya mengikuti lubang minum dan bukaan udara. Bantalan bergerak bersama tutup, dan ditampilkan terpisah saat dibedah.',rest:[0,.014,.72],offset:[0,-.34,0],label:[.53,-.04,.25],parent:'lid'},
-      {id:'neck',name:'Bahu dan leher',short:'Bahu & leher',subtitle:'Bisa diputar lepas dari badan.',icon:'p-neck',material:'Ulir lepas-pasang · akses pembersihan',description:'Bahu dan leher dapat diputar lepas dari badan silinder. Setelah dilepas, bukaan badan yang besar memberi akses langsung untuk membersihkan dinding dan dasar botol.',rest:[0,0,0],offset:[0,1.10,0],label:[-.86,1.05,0]},
-      {id:'body',name:'Badan silinder',short:'Badan silinder',subtitle:'Tinggi dengan sisi relatif lurus.',icon:'p-shell',material:'Bukaan besar · mudah dijangkau',description:'Badan silinder memiliki bukaan lebar di bawah bahu yang bisa dilepas. Dinding dan dasar membulat mudah dijangkau dari bukaan tersebut saat dibersihkan.',rest:[0,0,0],offset:[0,0,0],label:[-.97,-.71,0]}
+      {id:'lid',icon:'p-lid',rest:[0,1.99,-.72],offset:[0,2.72,0],label:[-.89,.14,.72]},
+      {id:'lock',icon:'p-lock',rest:[0,1.77,.88],offset:[.9,2.05,.55],label:[1.10,-.05,.03]},
+      {id:'head',icon:'p-ring',rest:[0,1.55,0],offset:[0,2.0,0],label:[-.91,.16,0]},
+      {id:'stopper',icon:'p-pad',rest:[0,.014,.72],offset:[0,-.34,0],label:[.53,-.04,.25],parent:'lid'},
+      {id:'neck',icon:'p-neck',rest:[0,0,0],offset:[0,1.10,0],label:[-.86,1.05,0]},
+      {id:'body',icon:'p-shell',rest:[0,0,0],offset:[0,0,0],label:[-.97,-.71,0]}
     ];
+    bindText(parts,'P',['name','short','subtitle','material','description']);
 
     // MECHANISM LOGIC START
     function nextMechanism(current,action){
@@ -317,17 +409,16 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 
     function updateMechanismUI(){
       const separated=state.target>.001;
-      const status=separated?(state.dirt?'Mode zona kotor':'Mode bedah'):state.lidOpen?'Tutup terbuka':state.unlocked?'Siap diangkat':'Terkunci';
-      const note=separated?'':state.lidOpen?'Turunkan tutup sebelum mengunci kembali.':state.unlocked?'Kunci lepas. Tutup tetap diangkat manual.':'Geser kunci, lalu angkat tutup secara terpisah.';
-      $('#mechanism-status').textContent=status;$('#mechanism-note').textContent=note;$('#mechanism-note').hidden=!note;
+      const status=separated?tx(state.dirt?'stDirt':'stExploded'):tx(state.lidOpen?'stLidOpen':state.unlocked?'stReady':'stLocked');
+      $('#mechanism-status').textContent=status;
       $('#mechanism-panel').dataset.locked=String(!state.unlocked);$('#mechanism-panel').dataset.lid=state.lidOpen?'open':'closed';
-      $('#slide-lock-label').textContent=state.unlocked?'Geser kunci ke bawah':'Geser kunci ke atas';
+      $('#slide-lock-label').textContent=tx(state.unlocked?'slideDown':'slideUp');
       $('#slide-lock').setAttribute('aria-pressed',String(state.unlocked));$('#slide-lock').disabled=!ready||separated||state.lidOpen;
-      $('#lift-lid-label').textContent=state.lidOpen?'Turunkan tutup':'Angkat tutup';
+      $('#lift-lid-label').textContent=tx(state.lidOpen?'lower':'lift');
       $('#lift-lid').setAttribute('aria-expanded',String(state.lidOpen));$('#lift-lid').disabled=!ready||separated||!state.unlocked;
       $('#mechanism-panel').classList.toggle('unlocked',state.unlocked);$('#mechanism-panel').classList.toggle('lid-open',state.lidOpen);
     }
-    // ===== Detent: suara klik + getar =====
+    // ===== Detent: click sound + vibration =====
     const sfx={on:true,ctx:null,audible:false,prev:0};
     try{if(localStorage.getItem('tumbler-sfx')==='off')sfx.on=false}catch(_){}
     function sfxCtx(){
@@ -354,16 +445,16 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       }
       if(sfx.on){try{navigator.vibrate&&navigator.vibrate(stop?14:7)}catch(_){}}
     }
-    function syncSfxUI(){const b=$('#sound-button');b.setAttribute('aria-pressed',String(sfx.on));b.querySelector('use').setAttribute('href',sfx.on?'#i-sound':'#i-sound-off');b.title=sfx.on?'Suara klik: nyala':'Suara klik: mati'}
+    function syncSfxUI(){const b=$('#sound-button');b.setAttribute('aria-pressed',String(sfx.on));b.querySelector('use').setAttribute('href',sfx.on?'#i-sound':'#i-sound-off');b.title=tx(sfx.on?'soundOn':'soundOff')}
 
     function useMechanism(action){
       if(!ready)return;
       if(state.target>.001)return;
-      if(action==='lift'&&!state.unlocked){toast('Geser kunci ke atas terlebih dahulu');return}
-      if(action==='slide'&&state.lidOpen){toast('Turunkan tutup sebelum mengunci');return}
+      if(action==='lift'&&!state.unlocked){toast(tx('tSlideFirst'));return}
+      if(action==='slide'&&state.lidOpen){toast(tx('tLowerFirst'));return}
       Object.assign(state,nextMechanism(state,action));updateMechanismUI();
       if(action==='slide'){sfx.audible=true;sfxCtx()}
-      if(action==='slide')toast(state.unlocked?'Kunci lepas. Tutup masih tertutup.':'Tutup terkunci');
+      if(action==='slide')toast(tx(state.unlocked?'tUnlocked':'tLocked'));
     }
     function resetMechanism(){Object.assign(state,nextMechanism(state,'reset'));updateMechanismUI()}
 
@@ -397,35 +488,39 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     function syncRotationUI(){
       $('#rotate-button').setAttribute('aria-pressed',String(state.rotate));
       $('#immersive-rotate').setAttribute('aria-pressed',String(state.rotate));
-      $('#immersive-rotate-label').textContent=state.rotate?'Jeda putaran':'Putar otomatis';
+      $('#immersive-rotate-label').textContent=tx(state.rotate?'pauseRotation':'autoRotate');
     }
     function toggleRotation(){state.rotate=!state.rotate;syncRotationUI()}
     $('#immersive-rotate').addEventListener('click',toggleRotation);
 
     let groups = {}, meshes = [], labelElements = {}, renderer, scene, camera, shellMaterial, cutMode = false, ready = false;
-    let hemi, keyLight, fillLight, rimLight, envs, shadowTex;
+    let hemi, keyLight, fillLight, rimLight, underLight, envs, shadowTex;
     let THREE, toastTimer, animationId, elapsed = 0, lastTime = 0, viewWidth = 1, viewHeight = 1;
     function toast(text){$('#toast').textContent = text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('#toast').classList.remove('show');$('#toast').textContent=''},2200)}
     function selectPart(id,shouldFocus=true){state.selected = id;const p = parts.find(p => p.id === id);$$('.part-row, .part-label').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part === id)));$('#detail-material').textContent=p.material;$('#detail-title').textContent=p.name;$('#detail-description').textContent=p.description;$('#detail-material').hidden=!p.material;$('#detail-description').hidden=!p.description;meshes.forEach(m=>{if(m.material.emissive){m.material.emissive.set(m.userData.part === id ? '#2d73a8' : '#000000');m.material.emissiveIntensity=m.userData.part === id ? .075 : 0}});if(state.immersive&&shouldFocus)focusProductPart(id)}
     $$('.part-row').forEach(b=>b.addEventListener('click',()=>selectPart(b.dataset.part)));
-    // ===== Zona rawan kotor =====
+    // ===== Dirt-prone zones =====
     const zones = [
-      {id:'z-sip', part:'head', partName:'Kepala tutup', name:'Lubang minum', evidence:false, at:[0,.30,.42], r:.13, sc:[1.2,.8,1.2], an:[0,.36,.42], pin:[-1.42,.85,.42], why:'Lubang kecil yang dilewati minuman setiap kali diminum. Bagian dalamnya tidak kelihatan dan sulit disikat.', ev:'Mirip masalah sedotan (N8, N21, N26) dan tidak punya sikat (N5, N9, N13, N17, N26).'},
-      {id:'z-stopper', part:'stopper', partName:'Bantalan tutup', name:'Bantalan penutup', evidence:true, at:[0,-.06,.42], r:.14, sc:[1.1,.9,1.1], an:[0,-.06,.42], pin:[2.25,-.3,.42], why:'Bantalan karet menempel di bawah tutup dan menyentuh sisa minuman setiap kali tutup menutup. Lembap, jarang terlihat, dan mudah berjamur.', ev:'Karet berjamur (N27).'},
-      {id:'z-thread', part:'head', partName:'Kepala tutup', name:'Ulir kepala ke leher', evidence:false, torus:[.63,.045], at:[0,-.06,0], an:[0,-.06,.63], pin:[-1.37,-.45,.5], why:'Ulir membentuk alur spiral yang menahan air. Kalau kepala tidak dilepas dan dibilas, sisa minuman mengering di sela ulir.', ev:'Belum ada di wawancara. Perlu dicek lewat tes.'},
-      {id:'z-hinge', part:'head', partName:'Kepala tutup', name:'Engsel belakang', evidence:false, at:[0,.44,-.72], r:.1, sc:[2.6,1,1], an:[.2,.44,-.72], pin:[1.55,1.15,-.72], why:'Engsel punya celah kecil di antara tiga bagian putarnya. Air dan kotoran bisa masuk ke celah itu tanpa terlihat dari luar.', ev:'Belum ada di wawancara. Perlu dicek lewat tes.'},
-      {id:'z-bottom', part:'body', partName:'Badan silinder', name:'Sudut dasar dalam', evidence:true, torus:[.68,.075], at:[0,-1.88,0], an:[0,-1.88,.68], pin:[1.25,-1.55,.62], why:'Dasar membulat dan sudut bawahnya paling jauh dari jangkauan tangan dan spons, walaupun bahu sudah bisa dilepas.', ev:'Tidak punya sikat (N5, N9, N13, N17, N26).'}
+      {id:'z-sip', part:'head', evidence:false, at:[0,.30,.42], r:.13, sc:[1.2,.8,1.2], an:[0,.36,.42], pin:[-1.42,.85,.42]},
+      {id:'z-stopper', part:'stopper', evidence:true, at:[0,-.06,.42], r:.14, sc:[1.1,.9,1.1], an:[0,-.06,.42], pin:[2.25,-.3,.42]},
+      {id:'z-thread', part:'head', evidence:false, torus:[.63,.045], at:[0,-.06,0], an:[0,-.06,.63], pin:[-1.37,-.45,.5]},
+      {id:'z-hinge', part:'head', evidence:false, at:[0,.44,-.72], r:.1, sc:[2.6,1,1], an:[.2,.44,-.72], pin:[1.55,1.15,-.72]},
+      {id:'z-bottom', part:'body', evidence:true, torus:[.68,.075], at:[0,-1.88,0], an:[0,-1.88,.68], pin:[1.25,-1.55,.62]}
     ];
+    bindText(zones,'Z',['partName','name','why','ev']);
     let zoneObjs = {}, pinEls = {}, lineEls = {};
-    $('#zones-list').innerHTML = zones.map((z,i) => `<button type="button" class="part-row zone-row ${z.evidence?'hit':'guess'}" data-zone="${z.id}" aria-pressed="false"><span class="part-symbol"><span class="zone-num ${z.evidence?'hit':'guess'}">${i+1}</span></span><span><span class="part-title">${z.name}</span><span class="part-subtitle">${z.partName} · ${z.evidence?'Ada di wawancara':'Dugaan dari bentuk'}</span></span><span class="part-dot" aria-hidden="true"></span></button>`).join('');
+    $('#zones-list').innerHTML = zones.map((z,i) => `<button type="button" class="part-row zone-row ${z.evidence?'hit':'guess'}" data-zone="${z.id}" aria-pressed="false"><span class="part-symbol"><span class="zone-num ${z.evidence?'hit':'guess'}">${i+1}</span></span><span><span class="part-title">${z.name}</span><span class="part-subtitle">${zoneSub(z)}</span></span><span class="part-dot" aria-hidden="true"></span></button>`).join('');
     $$('.zone-row').forEach(b=>b.addEventListener('click',()=>selectZone(b.dataset.zone)));
-    function selectZone(id){state.zone=id;const z=zones.find(z=>z.id===id);$$('.zone-row, .zone-pin').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.zone===id)));$('#detail-material').textContent=`${z.partName} · ${z.evidence?'Ada di wawancara':'Dugaan dari bentuk'}`;$('#detail-title').textContent=z.name;$('#detail-description').textContent=z.why;$('#detail-material').hidden=false;$('#detail-description').hidden=false;$('#detail-ev').textContent=z.ev;$('#detail-ev-box').hidden=false}
+    function selectZone(id){state.zone=id;const z=zones.find(z=>z.id===id);$$('.zone-row, .zone-pin').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.zone===id)));$('#detail-material').textContent=zoneSub(z);$('#detail-title').textContent=z.name;$('#detail-description').textContent=z.why;$('#detail-material').hidden=false;$('#detail-description').hidden=false;$('#detail-ev').textContent=z.ev;$('#detail-ev-box').hidden=false}
     function applyXray(on){const seen=new Set();meshes.forEach(m=>{const mat=m.material;if(seen.has(mat))return;seen.add(mat);mat.transparent=on;mat.opacity=on?.45:1;mat.depthWrite=!on;mat.needsUpdate=true});if(logoMesh)logoMesh.visible=!cutMode&&!on}
-    function applyDirtUI(){const on=state.dirt;document.body.classList.toggle('dirt',on);$('#parts-list').hidden=on;$('#zones-list').hidden=!on;$('#parts-title').textContent=on?'Zona rawan kotor':'Kenali bagiannya';$('#zone-pins').hidden=!on;$('#zone-lines').toggleAttribute('hidden',!on);$('#zone-legend').hidden=!on;$('.viewer-heading .label-toggle').style.visibility=on?'hidden':'visible';applyXray(on);if(on){meshes.forEach(m=>{if(m.material.emissive){m.material.emissive.set('#000000');m.material.emissiveIntensity=0}});selectZone(state.zone)}else{$('#detail-ev-box').hidden=true;selectPart(state.selected,false)}}
-    function buildZones(){const pins=$('#zone-pins');zones.forEach((z,i)=>{const mat=new THREE.MeshBasicMaterial({color:z.evidence?0xe2553f:0xeab13a,transparent:true,opacity:.5,depthWrite:false});const geo=z.torus?new THREE.TorusGeometry(z.torus[0],z.torus[1],12,64):new THREE.SphereGeometry(z.r,24,18);const mesh=new THREE.Mesh(geo,mat);if(z.torus)mesh.rotation.x=Math.PI/2;if(z.sc)mesh.scale.set(...z.sc);mesh.position.set(...z.at);mesh.renderOrder=5;mesh.visible=false;mesh.userData.zone=z.id;groups[z.part].add(mesh);zoneObjs[z.id]={mesh,base:mesh.scale.clone()};const pin=document.createElement('button');pin.type='button';pin.className=`zone-pin ${z.evidence?'hit':'guess'}`;pin.dataset.zone=z.id;pin.textContent=String(i+1);pin.setAttribute('aria-label',`Zona ${i+1}: ${z.name}`);pin.setAttribute('aria-pressed',String(z.id===state.zone));pin.addEventListener('pointerdown',e=>e.stopPropagation());pin.addEventListener('click',()=>selectZone(z.id));pins.append(pin);pinEls[z.id]=pin;const ns='http://www.w3.org/2000/svg',col=z.evidence?'#e2553f':'#eab13a',ln=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');ln.setAttribute('stroke',col);dot.setAttribute('r','3.5');dot.setAttribute('fill',col);dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width','1.2');$('#zone-lines').append(ln,dot);lineEls[z.id]={ln,dot}})}
+    function applyDirtUI(){const on=state.dirt;document.body.classList.toggle('dirt',on);$('#parts-list').hidden=on;$('#zones-list').hidden=!on;$('#parts-title').textContent=tx(on?'dirtTitle':'meet');$('#zone-pins').hidden=!on;$('#zone-lines').toggleAttribute('hidden',!on);$('#zone-legend').hidden=!on;$('.viewer-heading .label-toggle').style.visibility=on?'hidden':'visible';applyXray(on);if(on){meshes.forEach(m=>{if(m.material.emissive){m.material.emissive.set('#000000');m.material.emissiveIntensity=0}});selectZone(state.zone)}else{$('#detail-ev-box').hidden=true;selectPart(state.selected,false)}}
+    function buildZones(){const pins=$('#zone-pins');zones.forEach((z,i)=>{const mat=new THREE.MeshBasicMaterial({color:z.evidence?0xe2553f:0xeab13a,transparent:true,opacity:.5,depthWrite:false});const geo=z.torus?new THREE.TorusGeometry(z.torus[0],z.torus[1],12,64):new THREE.SphereGeometry(z.r,24,18);const mesh=new THREE.Mesh(geo,mat);if(z.torus)mesh.rotation.x=Math.PI/2;if(z.sc)mesh.scale.set(...z.sc);mesh.position.set(...z.at);mesh.renderOrder=5;mesh.visible=false;mesh.userData.zone=z.id;groups[z.part].add(mesh);zoneObjs[z.id]={mesh,base:mesh.scale.clone()};const pin=document.createElement('button');pin.type='button';pin.className=`zone-pin ${z.evidence?'hit':'guess'}`;pin.dataset.zone=z.id;pin.textContent=String(i+1);pin.setAttribute('aria-label',tx('zoneAria',{i:i+1,name:z.name}));pin.setAttribute('aria-pressed',String(z.id===state.zone));pin.addEventListener('pointerdown',e=>e.stopPropagation());pin.addEventListener('click',()=>selectZone(z.id));pins.append(pin);pinEls[z.id]=pin;const ns='http://www.w3.org/2000/svg',col=z.evidence?'#e2553f':'#eab13a',ln=document.createElementNS(ns,'line'),dot=document.createElementNS(ns,'circle');ln.setAttribute('stroke',col);dot.setAttribute('r','3.5');dot.setAttribute('fill',col);dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width','1.2');$('#zone-lines').append(ln,dot);lineEls[z.id]={ln,dot}})}
     function updateZones(){if(state.dirt){const v=new THREE.Vector3(),a=new THREE.Vector3();zones.forEach((z,i)=>{const o=zoneObjs[z.id],pin=pinEls[z.id],L=lineEls[z.id];if(!o)return;const sel=state.zone===z.id,pulse=reducedMotion?0:Math.sin(elapsed*3.2+i)*.08;o.mesh.visible=true;o.mesh.scale.copy(o.base).multiplyScalar(1+pulse+(sel?.2:0));o.mesh.material.opacity=sel?.85:.5+pulse;v.set(...z.pin);const q=groups[z.part].localToWorld(v).project(camera);const x=Math.max(18,Math.min(viewWidth-18,(q.x*.5+.5)*viewWidth)),y=Math.max(57,Math.min(viewHeight-63,(-q.y*.5+.5)*viewHeight));pin.style.left=`${x}px`;pin.style.top=`${y}px`;pin.style.visibility=q.z>1?'hidden':'visible';a.set(...(z.an||z.at));const w=groups[z.part].localToWorld(a).project(camera);const ax=(w.x*.5+.5)*viewWidth,ay=(-w.y*.5+.5)*viewHeight;L.ln.setAttribute('x1',ax);L.ln.setAttribute('y1',ay);L.ln.setAttribute('x2',x);L.ln.setAttribute('y2',y);L.dot.setAttribute('cx',ax);L.dot.setAttribute('cy',ay);const vis=q.z>1||w.z>1?'hidden':'visible';L.ln.style.visibility=vis;L.dot.style.visibility=vis;L.ln.style.opacity=sel?1:.7})}else{Object.values(zoneObjs).forEach(o=>{o.mesh.visible=false})}}
-    // ===== Layar penuh (seluruh halaman, supaya semua kontrol tetap ada) =====
-    // ===== Pop-up kode QR =====
+    // ===== Fullscreen (whole page, so every control stays available) =====
+    // ===== Manual lock dropdown (mobile) =====
+    const mechPanel=$('#mechanism-panel'),mechToggle=$('#mechanism-toggle');
+    mechToggle.addEventListener('click',()=>{const open=!mechPanel.classList.contains('is-open');mechPanel.classList.toggle('is-open',open);mechToggle.setAttribute('aria-expanded',String(open));mechToggle.setAttribute('aria-label',tx(open?'hideLock':'showLock'))});
+    // ===== QR code pop-up =====
     const QR_LINK='https://bit.ly/tumblerkelompoksatu';
     const qrDialog=$('#qr-dialog'),qrCopy=$('#qr-copy');let qrTimer;
     $('#qr-button').addEventListener('click',()=>qrDialog.showModal());
@@ -436,41 +531,41 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       try{await navigator.clipboard.writeText(QR_LINK);ok=true}catch(e){
         try{const t=document.createElement('textarea');t.value=QR_LINK;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';qrDialog.append(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}
       }
-      qrCopy.textContent=ok?'Tersalin':'Salin manual';clearTimeout(qrTimer);qrTimer=setTimeout(()=>{qrCopy.textContent='Salin'},1800);
+      qrCopy.textContent=tx(ok?'copied':'copyManual');clearTimeout(qrTimer);qrTimer=setTimeout(()=>{qrCopy.textContent=tx('copy')},1800);
     });
     const fsRoot=document.documentElement;
     const fsRequest=fsRoot.requestFullscreen||fsRoot.webkitRequestFullscreen;
     const fsExit=document.exitFullscreen||document.webkitExitFullscreen;
     const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
     function syncFullscreenUI(){
-      const on=fsOn(),label=on?'Keluar layar penuh':'Layar penuh';
+      const on=fsOn(),label=tx(on?'exitFullscreen':'fullscreen');
       for(const b of [$('#fs-button'),$('#immersive-fs')]){b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',label);b.title=label+' (F)';b.querySelector('use').setAttribute('href',on?'#i-fs-exit':'#i-fs')}
       $('#fs-label').textContent=label;
     }
     async function toggleFullscreen(){
       try{if(fsOn())await fsExit.call(document);else await fsRequest.call(fsRoot)}
-      catch(err){toast('Layar penuh tidak bisa dibuka di sini')}
+      catch(err){toast(tx('tFsFail'))}
     }
     if(!fsRequest||!(document.fullscreenEnabled||document.webkitFullscreenEnabled)){$('#fs-button').hidden=true;$('#immersive-fs').hidden=true}
     $('#fs-button').addEventListener('click',toggleFullscreen);$('#immersive-fs').addEventListener('click',toggleFullscreen);
     document.addEventListener('fullscreenchange',syncFullscreenUI);document.addEventListener('webkitfullscreenchange',syncFullscreenUI);
-    function setAmount(value){state.target=Math.max(0,Math.min(1,value));const percent=Math.round(state.target*100);$('#explode-range').value=percent;$('#explode-range').style.setProperty('--progress',`${percent}%`);$('#explode-range').setAttribute('aria-valuetext',`${percent} persen terurai`);$('#explode-value').value=`${percent}%`;if(state.target>.001){sfx.audible=false;Object.assign(state,nextMechanism(state,'reset'))}updateModeUI();updateMechanismUI()}
-    function updateModeUI(){const mode=state.dirt?'dirt':state.cut?'cut':state.target<.005?'whole':'explode';$$('.mode-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('#view-status').textContent=mode==='dirt'?'Mode zona kotor':mode==='cut'?'Mode potongan':mode==='whole'?'Mode utuh':'Mode bedah'}
+    function setAmount(value){state.target=Math.max(0,Math.min(1,value));const percent=Math.round(state.target*100);$('#explode-range').value=percent;$('#explode-range').style.setProperty('--progress',`${percent}%`);$('#explode-range').setAttribute('aria-valuetext',tx('pct',{n:percent}));$('#explode-value').value=`${percent}%`;if(state.target>.001){sfx.audible=false;Object.assign(state,nextMechanism(state,'reset'))}updateModeUI();updateMechanismUI()}
+    function updateModeUI(){const mode=state.dirt?'dirt':state.cut?'cut':state.target<.005?'whole':'explode';$$('.mode-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('#view-status').textContent=tx(mode==='dirt'?'stDirt':mode==='cut'?'vCut':mode==='whole'?'vWhole':'stExploded')}
     $('#explode-range').addEventListener('input',e=>{state.play=null;state.staged=true;state.legacyEnd=false;setAmount(Number(e.target.value)/100)});
-    function setMode(mode){state.play=null;state.legacyEnd=mode!=='whole';const wasDirt=state.dirt;state.cut=mode==='cut';state.dirt=mode==='dirt';if(ready&&state.cut!==cutMode)rebuildShells();Object.assign(state,nextMechanism(state,'reset'));setAmount(mode==='explode'||mode==='dirt'?1:0);if(mode==='cut')toast('Lihat bagian dalam kepala dan leher');if(state.dirt!==wasDirt)applyDirtUI();if(state.dirt&&!wasDirt)toast('Merah: ada di wawancara. Kuning: dugaan dari bentuk');updateMechanismUI()}
+    function setMode(mode){state.play=null;state.legacyEnd=mode!=='whole';const wasDirt=state.dirt;state.cut=mode==='cut';state.dirt=mode==='dirt';if(ready&&state.cut!==cutMode)rebuildShells();Object.assign(state,nextMechanism(state,'reset'));setAmount(mode==='explode'||mode==='dirt'?1:0);if(mode==='cut')toast(tx('tCut'));if(state.dirt!==wasDirt)applyDirtUI();if(state.dirt&&!wasDirt)toast(tx('tDirt'));updateMechanismUI()}
     $$('.mode-button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
     $('#explore-button')?.addEventListener('click',()=>{setMode('explode');if(innerWidth<481)viewer.scrollIntoView({behavior:reducedMotion?'instant':'smooth',block:'center'})});
-    $('#rotate-button').addEventListener('click',()=>{toggleRotation();toast(state.rotate?'Putar otomatis aktif':'Putar otomatis dijeda')});
+    $('#rotate-button').addEventListener('click',()=>{toggleRotation();toast(tx(state.rotate?'tRotOn':'tRotOff'))});
     $('#labels-toggle').addEventListener('change',e=>{state.labels=e.target.checked;$('#labels').hidden=!state.labels});
     $('#slide-lock').addEventListener('click',()=>useMechanism('slide'));
     $('#sound-button').addEventListener('click',()=>{sfx.on=!sfx.on;try{localStorage.setItem('tumbler-sfx',sfx.on?'on':'off')}catch(_){}syncSfxUI();if(sfx.on)clickSound('bump')});
     syncSfxUI();
     $('#lift-lid').addEventListener('click',()=>useMechanism('lift'));
-    function resetView(){state.theta=.48;state.phi=1.19;state.zoom=1;state.rotate=false;syncRotationUI();toast('Sudut pandang diatur ulang')}
+    function resetView(){state.theta=.48;state.phi=1.19;state.zoom=1;state.rotate=false;syncRotationUI();toast(tx('tReset'))}
     $('#reset-button').addEventListener('click',resetView);
     viewer.addEventListener('keydown',e=>{if(e.target!==viewer||!ready)return;const commands={ArrowLeft:()=>state.theta-=.12,ArrowRight:()=>state.theta+=.12,ArrowUp:()=>state.phi-=.09,ArrowDown:()=>state.phi+=.09,'+':()=>state.zoom*=.9,'=':()=>state.zoom*=.9,'-':()=>state.zoom*=1.1,'r':resetView,'R':resetView,'f':toggleFullscreen,'F':toggleFullscreen};if(commands[e.key]){e.preventDefault();commands[e.key]();clampCamera()}});
-    function clampCamera(){state.phi=Math.max(.35,Math.min(Math.PI-.40,state.phi));state.zoom=Math.max(state.immersive?.30:.62,Math.min(state.immersive?3.2:1.9,state.zoom))}
-    async function loadThree(){const sources=['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js','https://unpkg.com/three@0.170.0/build/three.module.js'];for(const src of sources){let timeout;try{return await Promise.race([import(src),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Waktu pemuatan habis')),12000)})])}catch(error){console.warn('Sumber Three.js tidak tersedia:',src,error)}finally{clearTimeout(timeout)}}throw new Error('Library Three.js gagal dimuat. Periksa koneksi internet, lalu coba lagi.')}
+    function clampCamera(){state.phi=Math.max(.06,Math.min(Math.PI-.06,state.phi));state.zoom=Math.max(state.immersive?.30:.62,Math.min(state.immersive?3.2:1.9,state.zoom))}
+    async function loadThree(){const sources=['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js','https://unpkg.com/three@0.170.0/build/three.module.js'];for(const src of sources){let timeout;try{return await Promise.race([import(src),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error(tx('errTimeout'))),12000)})])}catch(error){console.warn('Three.js source unavailable:',src,error)}finally{clearTimeout(timeout)}}throw new Error(tx('errThree'))}
     function createLathe(profile,material,partId,section=false,rebuildable=false){const start=section?1.25:0, length=section?Math.PI*2-1.9:Math.PI*2;const geometry=new THREE.LatheGeometry(profile.map(v=>new THREE.Vector2(...v)),112,start,length);const mesh=new THREE.Mesh(geometry,material);mesh.userData.part=partId;mesh.userData.rebuildable=rebuildable;mesh.castShadow=true;mesh.receiveShadow=true;meshes.push(mesh);groups[partId].add(mesh);if(section){const shape=new THREE.Shape(profile.map(v=>new THREE.Vector2(...v)));for(const angle of [start,start+length]){const capGeo=new THREE.ShapeGeometry(shape);const pos=capGeo.attributes.position;for(let i=0;i<pos.count;i++){const r=pos.getX(i),y=pos.getY(i);pos.setXYZ(i,Math.sin(angle)*r,y,Math.cos(angle)*r)}capGeo.computeVertexNormals();const cap=new THREE.Mesh(capGeo,material);cap.userData.part=partId;cap.userData.rebuildable=rebuildable;cap.castShadow=true;meshes.push(cap);groups[partId].add(cap)}}return mesh}
     function cylinder(rt,rb,h,material,partId,y=0){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,96),material);mesh.position.y=y;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.part=partId;meshes.push(mesh);groups[partId].add(mesh);return mesh}
     function ring(radius,tube,material,partId,y=0){const mesh=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,112),material);mesh.rotation.x=Math.PI/2;mesh.position.y=y;mesh.castShadow=true;mesh.userData.part=partId;meshes.push(mesh);groups[partId].add(mesh);return mesh}
@@ -514,7 +609,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       for(const p of parts){groups[p.id]=new THREE.Group();groups[p.id].userData.part=p.id;scene.add(groups[p.id])}
       for(const p of parts){
         if(p.parent)groups[p.parent].add(groups[p.id]);
-        const label=document.createElement('button');label.type='button';label.className='part-label';label.dataset.part=p.id;label.textContent=p.short;label.setAttribute('aria-label',`Lihat ${p.name}`);label.setAttribute('aria-pressed',String(p.id===state.selected));
+        const label=document.createElement('button');label.type='button';label.className='part-label';label.dataset.part=p.id;label.textContent=p.short;label.setAttribute('aria-label',tx('view',{name:p.name}));label.setAttribute('aria-pressed',String(p.id===state.selected));
         label.addEventListener('pointerdown',e=>e.stopPropagation());label.addEventListener('click',()=>selectPart(p.id));$('#labels').append(label);labelElements[p.id]=label;
       }
       shellMaterial=new THREE.MeshStandardMaterial({color:state.color,metalness:.38,roughness:.39,side:THREE.DoubleSide,envMapIntensity:.35});shellMaterial.userData.role='shell';
@@ -539,30 +634,30 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       const cover=createLathe(lidProfile,lidMaterial,'lid');cover.position.z=.72;
       roundedBox(.30,.064,.11,.025,lidMaterial,'lid',[0,.047,1.48]);
 
-      // ===== Mekanisme kunci geser =====
-      // Koordinat kepala: x lateral, y atas, z depan. Slider (grup 'lock') berpusat di dunia (0,1.77,.88).
+      // ===== Slide lock mechanism =====
+      // Head coordinates: x lateral, y up, z front. The slider (group 'lock') is centred at world (0,1.77,.88).
       const slotMaterial=new THREE.MeshStandardMaterial({color:'#161e24',roughness:.8});slotMaterial.userData.role='slot';
       const lipMaterial=metalMaterial.clone();
       const pinMaterial=metalMaterial.clone();
       const hookMaterial=new THREE.MeshStandardMaterial({color:'#3975a3',roughness:.58});hookMaterial.userData.role='hook';
       const wingMaterial=latchMaterial;
       const HD='head';
-      // (1) Rumah kunci: bingkai menonjol dari dinding kepala dengan alur di tengah, rel menjorok di sisinya.
+      // (1) Lock housing: a frame standing out of the head wall with a groove in the middle and rails on its sides.
       for(const sx of [-1,1]){
-        roundedBox(.07,.385,.17,.016,capMaterial,HD,[sx*.2,.2525,.805]);          // dinding samping alur
-        roundedBox(.135,.295,.11,.01,railMaterial,HD,[sx*.0975,.2625,.775]);      // lantai alur (gelap)
-        roundedBox(.05,.295,.025,.008,lipMaterial,HD,[sx*.14,.2625,.8775]);       // rel menjorok (penahan sayap)
+        roundedBox(.07,.385,.17,.016,capMaterial,HD,[sx*.2,.2525,.805]);          // groove side wall
+        roundedBox(.135,.295,.11,.01,railMaterial,HD,[sx*.0975,.2625,.775]);      // groove floor (dark)
+        roundedBox(.05,.295,.025,.008,lipMaterial,HD,[sx*.14,.2625,.8775]);       // protruding rail (wing stop)
       }
-      roundedBox(.47,.035,.17,.014,capMaterial,HD,[0,.4275,.805]);                 // ujung alur atas
-      roundedBox(.47,.055,.17,.014,capMaterial,HD,[0,.0875,.805]);                 // ujung alur bawah
-      roundedBox(.06,.295,.008,.004,slotMaterial,HD,[0,.2625,.812]);               // celah tempat batang slider lewat
-      // (2) Slider satu bagian: jempol, sayap di bawah rel, batang lewat celah, baji di dalam kepala.
+      roundedBox(.47,.035,.17,.014,capMaterial,HD,[0,.4275,.805]);                 // groove top end
+      roundedBox(.47,.055,.17,.014,capMaterial,HD,[0,.0875,.805]);                 // groove bottom end
+      roundedBox(.06,.295,.008,.004,slotMaterial,HD,[0,.2625,.812]);               // slit the slider stem passes through
+      // (2) One-piece slider: thumb, wings under the rail, stem through the slit, wedge inside the head.
       roundedBox(.22,.19,.077,.03,latchMaterial,'lock',[0,0,-.0035]);
       for(let i=0;i<3;i++)roundedBox(.15,.015,.013,.006,ridgeMaterial,'lock',[0,-.05+i*.05,.0415]);
       for(const sx of [-1,1]){const w=roundedBox(.07,.15,.024,.008,wingMaterial,'lock',[sx*.13,0,-.03]);w.userData.sx=sx;wingMeshes.push(w)}
       roundedBox(.044,.044,.138,.008,wingMaterial,'lock',[0,0,-.111]);
-      // Baji: bagian terpisah yang tinggal di dalam kepala. Saat terpasang ia ikut naik-turun bersama kotak;
-      // saat kotak ditarik lepas, ujung batang tercabut dari soketnya dan baji tetap di tempat.
+      // Wedge: a separate part that stays inside the head. While attached it moves up and down with the box;
+      // when the box is pulled off, the stem tip leaves its socket and the wedge stays in place.
       wedgeGroup=new THREE.Group();wedgeGroup.position.set(0,.22,.88);groups.head.add(wedgeGroup);
       {
         const wedgeMaterial=latchMaterial.clone();
@@ -572,17 +667,17 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         const cs=new THREE.Shape();cs.moveTo(-.036,-.036);cs.lineTo(.036,-.036);cs.lineTo(.036,.036);cs.lineTo(-.036,.036);cs.closePath();
         const hole=new THREE.Path();hole.moveTo(-.024,-.024);hole.lineTo(-.024,.024);hole.lineTo(.024,.024);hole.lineTo(.024,-.024);hole.closePath();cs.holes.push(hole);
         const cg=new THREE.ExtrudeGeometry(cs,{depth:.018,bevelEnabled:false});cg.translate(0,0,-.165);
-        addMesh(cg,wedgeMaterial,HD,[0,0,0],wedgeGroup);                              // kerah soket
-        roundedBox(.048,.048,.004,.002,slotMaterial,HD,[0,0,-.163],wedgeGroup);        // dasar soket (gelap)
+        addMesh(cg,wedgeMaterial,HD,[0,0,0],wedgeGroup);                              // socket collar
+        roundedBox(.048,.048,.004,.002,slotMaterial,HD,[0,0,-.163],wedgeGroup);        // socket floor (dark)
       }
-      // (3) Kait berayun di dalam kepala: dijepit dua pipi, ditahan baji; ujung atasnya mengait tonjolan tutup.
+      // (3) Swinging hook inside the head: held by two cheeks and the wedge; its top end catches the lid bump.
       latchPivot=new THREE.Group();latchPivot.position.set(0,.31,.60);groups.head.add(latchPivot);
-      roundedBox(.11,.23,.034,.012,hookMaterial,HD,[0,.005,0],latchPivot);          // batang kait
-      roundedBox(.11,.022,.058,.008,hookMaterial,HD,[0,.111,.029],latchPivot);      // ujung kait (di atas tonjolan)
-      roundedBox(.08,.07,.038,.008,hookMaterial,HD,[0,-.085,.036],latchPivot);      // ekor kait (disentuh baji)
+      roundedBox(.11,.23,.034,.012,hookMaterial,HD,[0,.005,0],latchPivot);          // hook stem
+      roundedBox(.11,.022,.058,.008,hookMaterial,HD,[0,.111,.029],latchPivot);      // hook tip (above the bump)
+      roundedBox(.08,.07,.038,.008,hookMaterial,HD,[0,-.085,.036],latchPivot);      // hook tail (touched by the wedge)
       for(const sx of [-1,1])roundedBox(.024,.08,.135,.006,capMaterial,HD,[sx*.078,.31,.6475]);
       const latchPin=addMesh(new THREE.CylinderGeometry(.016,.016,.19,16),pinMaterial,HD,[0,.31,.60]);latchPin.rotation.z=Math.PI/2;
-      // Gigi dan tonjolan di bawah tutup (ikut tutup): dikait oleh ujung kait saat terkunci.
+      // Tooth and bump under the lid (they move with the lid): caught by the hook tip when locked.
       roundedBox(.14,.11,.03,.008,lidMaterial,'lid',[0,-.02,1.397]);
       roundedBox(.14,.04,.022,.006,lidMaterial,'lid',[0,-.055,1.371]);
 
@@ -629,7 +724,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     }
 
 
-    let shadowPlane;
+    let shadowPlane,gridEl=null,gridFade=1;
     function shadowTexture(rgb,a1,a2){const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');const g=ctx.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${rgb},${a1})`);g.addColorStop(.34,`rgba(${rgb},${a2})`);g.addColorStop(1,`rgba(${rgb},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
     function makeShadow(){shadowTex={light:shadowTexture('20,50,90',.22,.14),dark:shadowTexture('0,0,0',.6,.38)};shadowPlane=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),new THREE.MeshBasicMaterial({map:shadowTex[currentTheme()],transparent:true,depthWrite:false}));shadowPlane.rotation.x=-Math.PI/2;shadowPlane.position.y=-2.43;scene.add(shadowPlane)}
     let pointerStart=null,pointers=new Map(),lastPinch=0,dragged=false,dragPart=null;
@@ -653,7 +748,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
           return;
         }
         if(pointers.size===2){const a=[...pointers.values()],dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(lastPinch>0&&dist>0)state.zoom*=lastPinch/dist;lastPinch=dist}
-        else if(pointers.size===1){state.theta-=dx*.009;state.phi-=dy*.007}
+        else if(pointers.size===1){state.theta-=dx*.009*(.5+.5*Math.sin(state.phi));state.phi-=dy*.007}
         if(dragged&&state.rotate){state.rotate=false;syncRotationUI()}
         clampCamera();
       });
@@ -667,7 +762,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
       canvas.addEventListener('lostpointercapture',e=>{pointers.delete(e.pointerId);if(!pointers.size){pointerStart=null;dragPart=null}});
       canvas.addEventListener('wheel',e=>{e.preventDefault();state.zoom*=Math.exp(e.deltaY*.001);clampCamera()},{passive:false});
-      canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(animationId);$('#loading').hidden=false;$('#loading').classList.add('failed');$('#loader-ring').hidden=true;$('#loading-text').textContent='Tampilan 3D terhenti. Muat ulang untuk melanjutkan.';$('#retry').hidden=false});
+      canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(animationId);$('#loading').hidden=false;$('#loading').classList.add('failed');$('#loader-ring').hidden=true;$('#loading-text').textContent=tx('errCtx');$('#retry').hidden=false});
     }
 
     let immersiveReturn=null,immersiveInert=[],cameraMotion=null;
@@ -675,8 +770,8 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     function syncImmersiveUI(){
       syncRotationUI();
       const picked=parts.filter(p=>state.focusParts.includes(p.id)),n=picked.length;$('#immersive-labels').hidden=n>0;
-      $('#immersive-name').textContent=n===0?'Semua bagian':n===1?picked[0].name:`${n} bagian dipilih`;
-      $('#immersive-caption').textContent=n===0?'Pilih satu atau lebih bagian':n===1?'Ketuk bagian lain untuk menambah':picked.map(p=>p.name).join(' · ');
+      $('#immersive-name').textContent=n===0?tx('allParts'):n===1?picked[0].name:tx('immCount',{n});
+      $('#immersive-caption').textContent=n===0?tx('immSelectMore'):n===1?tx('immAddMore'):picked.map(p=>p.name).join(', ');
       $('#viewer').dataset.focusPart=n?picked.map(p=>p.id).join(' '):'overview';
       $('#immersive-labels').setAttribute('aria-pressed',String(state.labels));
       $$('.immersive-part').forEach(b=>b.setAttribute('aria-pressed',String(state.focusParts.includes(b.dataset.focus))));
@@ -685,7 +780,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     function applyFocusVisibility(){
       for(const mesh of meshes)mesh.visible=!state.immersive||!state.focusParts.length||state.focusParts.includes(mesh.userData.part);
     }
-    // Pilih lebih dari satu bagian: bagian terpilih tetap terurai (kepisah), sisanya disembunyikan.
+    // Choose more than one part: chosen parts stay exploded (separated), the rest are hidden.
     function setFocusParts(ids){
       const next=parts.filter(p=>ids.includes(p.id)).map(p=>p.id);
       const same=next.length===state.focusParts.length&&next.every((id,i)=>id===state.focusParts[i]);
@@ -724,7 +819,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     }
     async function exitImmersive(){
       if(!state.immersive)return;
-      state.immersive=false;state.focusParts=[];
+      state.immersive=false;state.focusParts=[];state.play=null;state.staged=false;state.legacyEnd=false;capLive=false;
       document.body.classList.remove('is-immersive');
       $('#immersive-toolbar').hidden=true;$('#immersive-parts').hidden=true;
       for(const item of immersiveInert)item.el.inert=item.inert;
@@ -756,7 +851,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       }
       return result;
     }
-    $('#immersive-parts').innerHTML=parts.map(p=>`<button type="button" class="immersive-part" data-focus="${p.id}" aria-pressed="false"><svg aria-hidden="true"><use href="#${p.icon}"/></svg>${p.name}</button>`).join('');
+    $('#immersive-parts').innerHTML=parts.map(p=>`<button type="button" class="immersive-part" data-focus="${p.id}" aria-pressed="false"><svg aria-hidden="true"><use href="#${p.icon}"/></svg><span>${p.name}</span></button>`).join('');
     $('#enter-immersive').addEventListener('click',enterImmersive);
     $('#exit-immersive').addEventListener('click',exitImmersive);
     $('#immersive-overview').addEventListener('click',showAllParts);
@@ -768,7 +863,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 
     const projected={};
     function resize(){const rect=viewer.getBoundingClientRect();viewWidth=rect.width;viewHeight=rect.height;renderer.setSize(viewWidth,viewHeight,false);camera.aspect=viewWidth/viewHeight;camera.updateProjectionMatrix()}
-    // Slider: pegas dengan ganjalan di tengah (detent) dan ujung yang menahan.
+    // Slider: a spring with a detent in the middle and stops at the ends.
     function stepSlide(dt){
       const target=state.unlocked?1:0;
       if(reducedMotion){state.slide=target;state.slideV=0;return}
@@ -787,21 +882,21 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       else{bump=p>.5&&s<=.5;end=p>.015&&s<=.015}
       if(end){clickSound('stop');sfx.audible=false}else if(bump)clickSound('bump');
     }
-    // ===== Pose bagian =====
-    // Mode biasa (tombol Bedah): semua bagian bergerak linier bersama, kotak kunci ikut terlepas.
-    // Mode animasi bertahap: urutan seperti orang membuka tumbler beneran. Kotak kunci tetap menempel di kepala
-    // (ikut naik dan ikut berputar); yang diputar lepas adalah kepala dan leher.
+    // ===== Part poses =====
+    // Plain mode (Exploded button): every part moves linearly together and the lock box comes off too.
+    // Staged animation: the order a person would really open the tumbler. The lock box stays attached to the head
+    // (it rises and turns with it); what gets twisted off is the head and the neck.
     const P_=id=>parts.find(p=>p.id===id);
     const lockPart=P_('lock'),headPart=P_('head'),lidPart=P_('lid'),stopPart=P_('stopper'),neckPart=P_('neck'),bodyPart=P_('body');
     const smooth01=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
     const TL=10.2;
     const SEG={slide:[0,.8],lid:[.8,2.0],close:[2.8,3.6],rot:[4.0,5.6],lift:[4.7,6.2],pop:[5.6,6.4],stop:[6.6,7.4],nrot:[7.7,9.3],nlift:[8.4,9.8]};
-    const STEPS=[[0,'1 · Geser kunci'],[.8,'2 · Buka tutup'],[2.8,'3 · Tutup kembali'],[4.0,'4 · Putar lepas kepala'],[6.6,'5 · Tarik bantalan'],[7.7,'6 · Putar lepas leher']];
+    const STEP_AT=[0,.8,2.8,4.0,6.6,7.7];
     const MARKS=[[.35,'bump'],[.78,'stop'],[3.5,'stop'],[7.0,'bump'],[9.3,'bump']];
     const seg=(t,k)=>Math.min(1,Math.max(0,(t-SEG[k][0])/(SEG[k][1]-SEG[k][0])));
     const ss=(t,k)=>smooth01(seg(t,k));
     const backOut=x=>{const c1=1.1,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-    function stepLabel(t){let s=STEPS[0][1];for(const [at,name] of STEPS)if(t>=at)s=name;return s}
+    function stepLabel(t){const L=tx('steps');let s=L[0];STEP_AT.forEach((at,i)=>{if(t>=at)s=L[i]});return s}
     function legacyPose(e){
       return {headY:headPart.offset[1]*e,headRot:0,lidY:lidPart.offset[1]*e,lidAng:state.lidAngle,stopY:stopPart.offset[1]*e,
         neckY:neckPart.offset[1]*e,neckRot:0,slideVal:state.slide,frame:e};
@@ -813,7 +908,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         lidAng:-2.12*backOut(seg(t,'lid'))*(1-ss(t,'close')),stopY:stopPart.offset[1]*ss(t,'stop'),
         neckY:neckPart.offset[1]*nl,neckRot:Math.PI*2*nr,slideVal:ss(t,'slide'),frame:Math.max(lift,nl)};
     }
-    // d = seberapa jauh kotak kunci terlepas dari kepala (0 menempel, 1 posisi terurai di Bedah).
+    // d = how far the lock box is detached from the head (0 attached, 1 exploded position).
     function applyPose(e,d){
       const P=state.staged?stagedPose(e):legacyPose(e);
       const lo=lockPart.offset,ho=headPart.offset[1],ez=smooth01(d/.45),exy=smooth01((d-.3)/.7),att=1-smooth01(d/.35);
@@ -834,14 +929,14 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       latchPivot.rotation.x=-.2*Math.min(1,Math.max(0,(sv-.1)/.7));
       return P;
     }
-    // ===== Tombol Putar animasi =====
-    let playPct=-1,playLabel='';
+    // ===== Play animation button =====
+    let playPct=-1,playLabel='',capLive=false;
     function syncPlayUI(){
       const b=$('#play-anim');if(!b)return;
       const a=state.amount,pl=!!state.play;
-      const label=pl?'Jeda animasi':a>.99?'Putar balik animasi':(a>.01&&state.staged)?'Lanjutkan animasi':'Putar animasi';
+      const label=tx(pl?'pause':(state.immersive&&!state.staged&&a>.01)?'play':a>.99?'reverse':(a>.01&&state.staged)?'resume':'play');
       if(label===playLabel)return;playLabel=label;
-      $('#play-anim-label').textContent=label;b.querySelector('use').setAttribute('href',pl?'#i-pause':'#i-play');b.setAttribute('aria-pressed',String(pl));
+      for(const [btn,lab] of [[b,$('#play-anim-label')],[$('#immersive-play'),$('#immersive-play-label')]]){lab.textContent=label;btn.querySelector('use').setAttribute('href',pl?'#i-pause':'#i-play');btn.setAttribute('aria-pressed',String(pl))}
     }
     function advancePlay(dt){
       const pl=state.play;if(!pl)return;
@@ -855,21 +950,24 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       state.amount=a;
       if(ended){state.play=null;updateMechanismUI()}
     }
-    $('#play-anim').addEventListener('click',()=>{
-      if(!ready||state.immersive)return;
+    function togglePlay(){
+      if(!ready)return;
       sfxCtx();
       if(state.play){state.play=null;syncPlayUI();return}
+      if(state.immersive&&state.focusParts.length)showAllParts();
       if(state.cut||state.dirt){const wasDirt=state.dirt;state.cut=false;state.dirt=false;if(ready&&state.cut!==cutMode)rebuildShells();if(wasDirt)applyDirtUI()}
-      const a=state.amount,dir=a>.99?-1:1;playPct=-1;
+      const a=state.amount;let dir=a>.99?-1:1;playPct=-1;
       let delay=0;
+      // Full interaction opens in the plain exploded pose, so fold it back first, then play the steps from the start.
+      if(state.immersive&&!state.staged&&a>.01){dir=1;delay=.9;setAmount(0)}
       if(dir>0&&a<=.001&&(state.unlocked||state.lidOpen)){Object.assign(state,nextMechanism(state,'reset'));updateMechanismUI();delay=.7}
       state.staged=delay>0?false:true;state.legacyEnd=false;state.play={dir,speed:1,delay};
-      if(dir>0&&a<.02)toast('Memutar animasi membuka tumbler');
+      if(dir>0&&(a<.02||delay>0))toast(tx('tPlay'));
       syncPlayUI();
-    });
+    }
+    $('#play-anim').addEventListener('click',togglePlay);$('#immersive-play').addEventListener('click',togglePlay);
     function animate(time){
       animationId=requestAnimationFrame(animate);const dt=Math.min((time-lastTime)/1000||.016,.045);lastTime=time;elapsed+=dt;if(document.hidden)return;
-      if(state.immersive)state.play=null;
       if(state.play)advancePlay(dt);
       state.amount=reducedMotion?state.target:THREE.MathUtils.damp(state.amount,state.target,7,dt);
       if(state.staged&&!state.play&&((state.amount<.003&&state.target<.003)||(state.legacyEnd&&state.amount>.997&&state.target>.997))){state.staged=false;updateMechanismUI()}
@@ -880,6 +978,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       const pose=applyPose(e,state.lockD),eCam=pose.frame;
       if(state.staged&&e>.002&&e<.998){const lab=stepLabel(e*TL),st=$('#mechanism-status');if(st.textContent!==lab)st.textContent=lab}
       syncPlayUI();
+      if(state.immersive){const cap=$('#immersive-caption');if(state.staged&&e>.002&&e<.998){const lab=stepLabel(e*TL);if(cap.textContent!==lab)cap.textContent=lab;capLive=true}else if(capLive){capLive=false;syncImmersiveUI()}}
       const openFactor=Math.abs(pose.lidAng)/2.12; if(!(state.immersive&&state.focusParts.length)&&camera.near!==.1){camera.near=.1;camera.updateProjectionMatrix()}
       const height=6.25+eCam*3.15+openFactor*.65,width=3.5+eCam*.3,vFov=camera.fov*Math.PI/180;
       let dist=Math.max(height/(2*Math.tan(vFov/2)),width/(2*Math.tan(vFov/2)*camera.aspect))*state.zoom;
@@ -899,17 +998,17 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       cameraMotion.target.lerp(target,1-Math.exp(-8*dt));cameraMotion.distance=THREE.MathUtils.damp(cameraMotion.distance,dist,8,dt);
       const cameraTarget=cameraMotion.target;dist=cameraMotion.distance;
       camera.position.set(cameraTarget.x+dist*Math.sin(state.phi)*Math.sin(state.theta),cameraTarget.y+dist*Math.cos(state.phi),cameraTarget.z+dist*Math.sin(state.phi)*Math.cos(state.theta));
-      camera.lookAt(cameraTarget);camera.updateMatrixWorld();scene.updateMatrixWorld();shadowPlane.visible=!(state.immersive&&state.focusParts.length);renderer.render(scene,camera);
+      camera.lookAt(cameraTarget);camera.updateMatrixWorld();scene.updateMatrixWorld();shadowPlane.visible=!(state.immersive&&state.focusParts.length);if(underLight)underLight.intensity=1.5*THREE.MathUtils.clamp((-Math.cos(state.phi)-.1)*1.6,0,1);shadowPlane.material.opacity=THREE.MathUtils.clamp((camera.position.y+2.43)/1.4,0,1);if(!gridEl)gridEl=document.querySelector('.viewer-grid');{const gf=1-THREE.MathUtils.clamp((Math.abs(Math.cos(state.phi))-.62)/.25,0,1);if(gridEl&&Math.abs(gf-gridFade)>.01){gridFade=gf;gridEl.style.opacity=gf.toFixed(2)}}renderer.render(scene,camera);
       for(const p of parts){const element=labelElements[p.id];const show=state.labels&&!state.dirt&&!(state.immersive&&state.focusParts.length)&&(eCam>.2||p.id===state.selected);element.classList.toggle('off',!show);element.tabIndex=show?0:-1;element.setAttribute('aria-hidden',String(!show));if(!show)continue;const offset=new THREE.Vector3(...p.label);const pos=groups[p.id].localToWorld(offset).project(camera);const x=(pos.x*.5+.5)*viewWidth,y=(-pos.y*.5+.5)*viewHeight;projected[p.id]={x,y};element.style.left=`${Math.max(element.offsetWidth/2+8,Math.min(viewWidth-element.offsetWidth/2-8,x))}px`;element.style.top=`${Math.max(57,Math.min(viewHeight-63,y))}px`;element.style.visibility=pos.z>1?'hidden':'visible'}
       updateZones();
     }
-    // ===== Tema terang / gelap =====
+    // ===== Light / dark theme =====
     const themeToggle = $('#theme-toggle');
     const T3SETS = {
-      biru:{
+      blue:{
         light:{hemi:['#ffffff','#9fb3c7',1.6],key:['#ffffff',2.2],fill:['#eaf3ff',1.2],rim:0,exposure:1,env:.55},
         dark:{hemi:['#a9b8c4','#0d1215',1.8],key:['#ffffff',3.2],fill:['#8eb6d5',1.2],rim:1.1,exposure:1.05,env:.7}},
-      hijau:{
+      green:{
         light:{hemi:['#ffffff','#7f927c',2.8],key:['#fff8e9',3.2],fill:['#e3f0ec',2],rim:0,exposure:1.15,env:1},
         dark:{hemi:['#a9c4b6','#0d1511',1.5],key:['#fff0d8',2.7],fill:['#9fc4bb',1.1],rim:2.4,exposure:1.05,env:.8}},
       beige:{
@@ -919,7 +1018,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     function currentTheme(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
     function apply3DTheme(){
       if(!scene||!hemi||!envs)return;
-      const t=currentTheme(),c=(T3SETS[state.palette]||T3SETS.biru)[t];
+      const t=currentTheme(),c=(T3SETS[state.palette]||T3SETS.blue)[t];
       hemi.color.set(c.hemi[0]);hemi.groundColor.set(c.hemi[1]);hemi.intensity=c.hemi[2];
       keyLight.color.set(c.key[0]);keyLight.intensity=c.key[1];
       fillLight.color.set(c.fill[0]);fillLight.intensity=c.fill[1];
@@ -928,10 +1027,10 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       scene.environment=envs[t];scene.environmentIntensity=c.env;
       if(shadowPlane&&shadowTex)shadowPlane.material.map=shadowTex[t];
     }
-    // ===== Pilihan warna tumbler =====
+    // ===== Tumbler color choice =====
     const PALETTES={
-      biru:{name:'Biru',hex:'#0090ff',k:{shell:1,neck:1,cap:1,lid:1},env:.35,liner:'#c6cbce',metal:'#a9b3bb',latch:'#4fa6e8',stopper:'#004f8c',rail:'#25333e',ridge:'#275578',slot:'#161e24',hook:'#3975a3',foot:'#303a42'},
-      hijau:{name:'Hijau',hex:'#355c4c',k:{shell:1,neck:.73,cap:.62,lid:.70},env:.7,liner:'#c6ceca',metal:'#acbba9',latch:'#a9c473',stopper:'#b79b5d',rail:'#253e31',ridge:'#4d653a',slot:'#16241c',hook:'#6f8a52',foot:'#304234'},
+      blue:{name:'Blue',hex:'#0090ff',k:{shell:1,neck:1,cap:1,lid:1},env:.35,liner:'#c6cbce',metal:'#a9b3bb',latch:'#4fa6e8',stopper:'#004f8c',rail:'#25333e',ridge:'#275578',slot:'#161e24',hook:'#3975a3',foot:'#303a42'},
+      green:{name:'Green',hex:'#355c4c',k:{shell:1,neck:.73,cap:.62,lid:.70},env:.7,liner:'#c6ceca',metal:'#acbba9',latch:'#a9c473',stopper:'#b79b5d',rail:'#253e31',ridge:'#4d653a',slot:'#16241c',hook:'#6f8a52',foot:'#304234'},
       beige:{name:'Beige',hex:'#e0cba6',metalness:.12,k:{shell:1,neck:1,cap:1,lid:1},env:.35,liner:'#cdcac4',metal:'#b6b0a6',latch:'#8a6d4b',stopper:'#6b5a47',rail:'#3b342b',ridge:'#5f4b36',slot:'#221c16',hook:'#7b6042',foot:'#4a4237'}
     };
     function setPalette(key){
@@ -945,7 +1044,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         else if(P[r])mat.color.set(P[r]);
       });
       $$('.swatch').forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.palette===key)));
-      $('#finish-name').textContent=P.name;
+      $('#finish-name').textContent=tx('color_'+key);
       apply3DTheme();
     }
     $$('.swatch').forEach(b=>b.addEventListener('click',()=>setPalette(b.dataset.palette)));
@@ -966,10 +1065,39 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       let saved=null;try{saved=localStorage.getItem('tumbler-theme')}catch(_){}
       if(!saved)setTheme(e.matches?'dark':'light',false);
     });
-    async function init(){try{THREE=await loadThree();scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(33,1,.1,80);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.domElement.setAttribute('aria-hidden','true');viewer.prepend(renderer.domElement);envs={light:makeEnvironment(false),dark:makeEnvironment(true)};hemi=new THREE.HemisphereLight('#ffffff','#7c8892',2.8);scene.add(hemi);keyLight=new THREE.DirectionalLight('#ffffff',3.2);keyLight.position.set(-3,6,5);scene.add(keyLight);fillLight=new THREE.DirectionalLight('#e3eaf0',2);fillLight.position.set(5,3,-4);scene.add(fillLight);rimLight=new THREE.DirectionalLight('#a8d1f0',0);rimLight.position.set(-4,2.5,-6);scene.add(rimLight);buildTumbler();makeShadow();apply3DTheme();bindCameraControls();resize();new ResizeObserver(resize).observe(viewer);ready=true;$$('.mode-button, .tools button, #explode-range, #explore-button, #labels-toggle, #enter-immersive, #play-anim').forEach(b=>b.disabled=false);$('#loading').hidden=true;setAmount(state.target);updateMechanismUI();animationId=requestAnimationFrame(animate);window.addEventListener('pagehide',()=>cancelAnimationFrame(animationId));window.addEventListener('pageshow',e=>{if(e.persisted){lastTime=0;animationId=requestAnimationFrame(animate)}})}catch(error){console.error(error);$('#loading').classList.add('failed');$('#loader-ring').hidden=true;$('#loading-text').textContent=error.message.includes('Three.js')?error.message:'Browser belum dapat menjalankan 3D. Coba Chrome atau Edge terbaru dan aktifkan akselerasi grafis.';$('#retry').hidden=false}}
+    async function init(){try{THREE=await loadThree();scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(33,1,.1,80);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.domElement.setAttribute('aria-hidden','true');viewer.prepend(renderer.domElement);envs={light:makeEnvironment(false),dark:makeEnvironment(true)};hemi=new THREE.HemisphereLight('#ffffff','#7c8892',2.8);scene.add(hemi);keyLight=new THREE.DirectionalLight('#ffffff',3.2);keyLight.position.set(-3,6,5);scene.add(keyLight);fillLight=new THREE.DirectionalLight('#e3eaf0',2);fillLight.position.set(5,3,-4);scene.add(fillLight);rimLight=new THREE.DirectionalLight('#a8d1f0',0);rimLight.position.set(-4,2.5,-6);scene.add(rimLight);underLight=new THREE.DirectionalLight('#ffffff',0);underLight.position.set(1,-6,3);scene.add(underLight);buildTumbler();makeShadow();apply3DTheme();bindCameraControls();resize();new ResizeObserver(resize).observe(viewer);ready=true;$$('.mode-button, .tools button, #explode-range, #explore-button, #labels-toggle, #enter-immersive, #play-anim').forEach(b=>b.disabled=false);$('#loading').hidden=true;setAmount(state.target);updateMechanismUI();animationId=requestAnimationFrame(animate);window.addEventListener('pagehide',()=>cancelAnimationFrame(animationId));window.addEventListener('pageshow',e=>{if(e.persisted){lastTime=0;animationId=requestAnimationFrame(animate)}})}catch(error){console.error(error);$('#loading').classList.add('failed');$('#loader-ring').hidden=true;$('#loading-text').textContent=error.message.includes('Three.js')?error.message:tx('errNo3d');$('#retry').hidden=false}}
     $('#retry').addEventListener('click',()=>location.reload());
+    // ===== Apply language to static markup and live UI =====
+    function setLabel(e,text){
+      if(!e.children.length){e.textContent=text;return}
+      const n=[...e.childNodes].reverse().find(c=>c.nodeType===3&&c.textContent.trim());
+      if(n)n.textContent=text;else e.append(text);
+    }
+    function applyLang(save){
+      document.documentElement.lang=lang;
+      if(save){try{localStorage.setItem('tumbler-lang',lang)}catch(_){}}
+      document.title=tx('title');$('meta[name="description"]').content=tx('metaDesc');
+      $$('[data-i18n]').forEach(e=>setLabel(e,tx(e.dataset.i18n)));
+      $$('[data-i18n-attrs]').forEach(e=>e.dataset.i18nAttrs.split(',').forEach(pair=>{const [a,k]=pair.split(':');e.setAttribute(a,tx(k))}));
+      $$('.lang-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+      mechToggle.setAttribute('aria-label',tx(mechPanel.classList.contains('is-open')?'hideLock':'showLock'));
+      $('#parts-title').textContent=tx(state.dirt?'dirtTitle':'meet');
+      $('#finish-name').textContent=tx('color_'+state.palette);
+      $('#explode-range').setAttribute('aria-valuetext',tx('pct',{n:Math.round(state.target*100)}));
+      if(!$('#loading').classList.contains('failed'))$('#loading-text').textContent=tx('loading');
+      qrCopy.textContent=tx('copy');
+      $$('#parts-list .part-row').forEach(b=>{const p=parts.find(p=>p.id===b.dataset.part);b.querySelector('.part-title').textContent=p.name;b.querySelector('.part-subtitle').textContent=p.subtitle});
+      $$('#zones-list .zone-row').forEach(b=>{const z=zones.find(z=>z.id===b.dataset.zone);b.querySelector('.part-title').textContent=z.name;b.querySelector('.part-subtitle').textContent=zoneSub(z)});
+      $$('.immersive-part').forEach(b=>{const p=parts.find(p=>p.id===b.dataset.focus);b.querySelector('span').textContent=p.name});
+      parts.forEach(p=>{const el=labelElements[p.id];if(el){el.textContent=p.short;el.setAttribute('aria-label',tx('view',{name:p.name}))}});
+      zones.forEach((z,i)=>{const el=pinEls[z.id];if(el)el.setAttribute('aria-label',tx('zoneAria',{i:i+1,name:z.name}))});
+      updateMechanismUI();syncSfxUI();playLabel='';syncPlayUI();syncRotationUI();syncFullscreenUI();updateModeUI();syncImmersiveUI();
+      if(state.dirt)selectZone(state.zone);else selectPart(state.selected,false);
+    }
+    $$('.lang-switch button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang===lang)return;lang=b.dataset.lang;applyLang(true)}));
     updateMechanismUI();
     syncImmersiveUI();
+    applyLang(false);
     init();
   </script>
 </body>
